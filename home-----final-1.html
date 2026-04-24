@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Explore HUAF Solutions' comprehensive security services: CCTV, POS, Alarm, Access Control, Audio Systems, and Video Doorbells. Tailored for Canadian homes and businesses.">
+    <title>HUAF Solutions - Our Services</title>
+    <!-- Google Fonts (with font-display: swap for better loading) -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome for Icons (Preload to reduce render-blocking) -->
+    <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"></noscript>
+    
+    <style>
+        /* --- HUAF Solutions Color Variables --- */
+        :root {
+            --primary-orange: #ec9b37; /* Main accent color */
+            --deep-blue: #012e48; /* Main dark background/text color */
+            --light-blue: #80bcd4; /* Secondary accent for icons/tints */
+            --darker-blue: #001a2b; /* Even darker blue for footer/darkest elements */
+            --white: #ffffff;
+            --card-white: #ffffff; /* Card backgrounds */
+            --nav-text: #1b496e; /* Dark blue text for white header nav */
+            --huaf-lavender-bg: #eceff9; /* Light background for general sections */
+
+            /* Text Colors based on background context */
+            --huaf-text-dark: #333; /* For text on light backgrounds */
+            --huaf-text-light: #FFFFFF; /* For text on dark backgrounds */
+
+            /* Shadows & Transitions */
+            --shadow-sm: 0 8px 24px rgba(0, 0, 0, 0.05); 
+            --shadow-md: 0 20px 35px -12px rgba(0, 0, 0, 0.1); 
+            --shadow-btn: 0 8px 18px rgba(236, 155, 55, 0.25); 
+            --shadow-card-dark: 0 30px 60px rgba(0,0,0,0.3); 
+            --shadow-card-light: 0 15px 40px rgba(0, 0, 0, 0.08); /* Lighter card shadow for light bg */
+            --transition-ease: all 0.35s cubic-bezier(0.2, 0.9, 0.4, 1.1); 
+            --transition-smooth: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1); 
+        }
+
+        /* --- Global Base Styles --- */
+        * { 
+            margin: 0; padding: 0; box-sizing: border-box; 
+            font-family: 'Plus Jakarta Sans', sans-serif; /* Preferred font */
+        }
+        html { scroll-behavior: smooth; }
+        body { 
+            background-color: var(--huaf-lavender-bg); /* Default light background */
+            color: var(--huaf-text-dark); /* Default dark text */
+            line-height: 1.6; 
+            overflow-x: hidden;
+        }
+        h2, h3 { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; } /* Adjusted headings to match Plus Jakarta Sans */
+        a { text-decoration: none; color: inherit; transition: var(--transition-smooth); }
+        ul { list-style: none; }
+        .container { max-width: 1300px; margin: 0 auto; padding: 0 40px; }
+
+        /* --- Common Section Styles --- */
+        section { padding: 100px 0; } /* Default section padding */
+        .section-header { text-align: center; max-width: 800px; margin: 0 auto 60px; }
+        .section-header h2 { 
+            font-size: clamp(2rem, 4vw, 3.2rem); 
+            color: var(--deep-blue); 
+            margin-bottom: 20px; 
+            font-weight: 800; /* Ensure Poppins weight */
+        }
+        .section-header h2 span { color: var(--primary-orange); }
+        .section-subheading {
+            font-size: 1.15rem;
+            color: #666; 
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 60px;
+        }
+        .main-line-separator { width: 100px; height: 4px; background: var(--primary-orange); margin: 20px auto; border-radius: 10px; }
+        .end-text { margin-top: 40px; color: #999; font-size: 14px; text-align: center; width: 100%; }
+
+        /* --- Buttons --- */
+        .btn-cta { 
+            background-color: var(--primary-orange); 
+            color: var(--huaf-text-light); 
+            padding: 18px 40px; 
+            border-radius: 12px; 
+            font-size: 16px; 
+            font-weight: 700; 
+            transition: var(--transition-smooth); 
+            border: 2px solid var(--primary-orange); 
+            text-decoration: none; 
+            display: inline-block; 
+            min-width: 240px; 
+            text-align: center; 
+        }
+        .btn-cta:hover { 
+            transform: translateY(-3px); 
+            box-shadow: 0 10px 25px rgba(236, 155, 55, 0.4); 
+        }
+        .btn-cta-light-outline { /* For outline buttons on light backgrounds */
+            background: transparent; 
+            border: 2px solid var(--primary-orange); 
+            color: var(--deep-blue); /* Dark text for contrast */
+            padding: 18px 40px; 
+            border-radius: 12px; 
+            font-size: 16px; 
+            font-weight: 700; 
+            transition: var(--transition-smooth); 
+            text-decoration: none; 
+            display: inline-block; 
+            min-width: 240px; 
+            text-align: center; 
+        }
+        .btn-cta-light-outline:hover { 
+            background-color: var(--primary-orange); 
+            color: var(--white); 
+            transform: translateY(-3px); 
+            box-shadow: 0 10px 25px rgba(236, 155, 55, 0.4); 
+        }
+        .btn-group { display: flex; gap: 20px; margin-top: 35px; flex-wrap: wrap; }
+
+
+        /* --- Service Info Section Styling Base (from ADA founder-section concept) --- */
+        .service-info-section { /* New generic name for these sections */
+            padding: 70px 0; 
+            background: url('https://www.transparenttextures.com/patterns/medical-icons.png') repeat center; /* Subtle pattern */
+            background-size: 1000px;
+            background-color: var(--huaf-lavender-bg); /* Explicit light background */
+            color: var(--huaf-text-dark); /* Ensure dark text */
+        }
+        /* Specific rules for elements within these sections to use deep-blue text */
+        .service-info-section .founder-title,
+        .service-info-section .content-body p,
+        .service-info-section .bullet-list h3,
+        .service-info-section .bullet-list li {
+            color: var(--deep-blue);
+        }
+        .service-info-section .founder-title span {
+            color: var(--primary-orange);
+        }
+        .service-info-section .founder-title::after {
+            background: rgba(0,0,0,0.1);
+        }
+
+        .founder-grid { /* Reused name for flexible content layout */
+            display: flex;
+            align-items: center;
+            gap: 60px;
+            background: transparent;
+            flex-direction: row; /* Default desktop: content then image */
+        }
+        .founder-grid.founder-grid-reversed { /* For sections where image is on the left on desktop */
+            flex-direction: row-reverse; /* Desktop: image then content */
+        }
+
+        .founder-content { flex: 1.2; }
+        .founder-img-wrapper { flex: 0.8; }
+        .founder-img-wrapper img {
+            width: 100%;
+            height: auto;
+            border-radius: 20px;
+            display: block;
+            box-shadow: var(--shadow-card-light); /* Lighter shadow on light bg */
+        }
+        .founder-title {
+            font-size: 36px;
+            margin-bottom: 30px;
+            position: relative;
+            display: inline-block;
+        }
+        .founder-title::after {
+            content: ''; position: absolute; bottom: -10px; left: 0;
+            width: 60px; height: 3px;
+        }
+        .content-body p {
+            font-size: 15px; line-height: 1.8; margin-bottom: 25px;
+        }
+        .content-body p i { 
+            font-weight: 700;
+        }
+
+        /* --- Bullet List Styling --- */
+        .bullet-list { margin-bottom: 25px; }
+        .bullet-list h3 { margin-bottom: 1rem; text-align: left; font-size: 1.2rem; font-weight: 700; }
+        .bullet-list ul { padding-left: 0; }
+        .bullet-list li { 
+            margin-bottom: 12px; 
+            padding-left: 28px; 
+            position: relative; 
+            font-size: 15px; 
+            line-height: 1.5; 
+            text-align: left; 
+        }
+        .bullet-list li::before { 
+            content: "\f00c"; /* Font Awesome checkmark icon */
+            font-family: "Font Awesome 6 Free";
+            font-weight: 900;
+            color: var(--primary-orange); 
+            position: absolute; 
+            left: 0; 
+            font-size: 1rem; 
+            top: 2px;
+        }
+
+        /* --- RESPONSIVE Adjustments for new service sections --- */
+        @media (max-width: 1024px) {
+            /* General stacking for ALL founder-grid variations */
+            .founder-grid, 
+            .founder-grid.founder-grid-reversed { 
+                flex-direction: column-reverse; /* ALWAYS Image on top, Text below on mobile */
+                text-align: center; /* Center the overall block */
+                gap: 40px;
+            }
+            .founder-img-wrapper img{
+                margin-top: -3em;
+            }
+            /* Text alignment fixes for centered container */
+            .founder-content .founder-title,
+            .founder-content h3 { 
+                text-align: center; /* Center headings within content block */
+            }
+            .bullet-list h3 { text-align: center; } /* Center list heading */
+            .bullet-list ul { 
+                display: inline-block; /* Treat ul as block to center it */
+                text-align: left; /* Keep list items left-aligned within the centered ul */
+            } 
+        }
+        @media (max-width: 768px) {
+            .btn-group { flex-direction: column; }
+            .btn-cta, .btn-cta-light-outline { width: 100%; min-width: unset; }
+            .founder-grid { gap: 30px; } /* Slightly less gap on smaller mobiles */
+            .founder-title { font-size: 30px; }
+            .content-body p { font-size: 14px; }
+            .bullet-list h3 { font-size: 1.1rem; }
+            .bullet-list li { font-size: 14px; }
+        }
+        @media (max-width: 550px) {
+            .container { padding: 0 20px; }
+            .founder-title { font-size: 26px; }
+        }
+
+        /* --- For placement in your full page, ensure body.menu-open is handled --- */
+        body.menu-open {
+            overflow: hidden;
+        }
+
+    </style>
+</head>
+<body>
+
+    <main>
+        <!-- Service Section: CCTV Camera Installation -->
+        <section id="cctv-installation" class="service-info-section">
+            <div class="container">
+                <div class="founder-grid"> <!-- Desktop: Text left, Image right. Mobile: Image top, Text below -->
+                    <div class="founder-content">
+                        <h3 class="founder-title">Advanced <span class="text-accent">CCTV Camera</span> Installation</h3>
+                        <div class="content-body">
+                            <p>Protect your property with state-of-the-art surveillance. Our high-definition cameras offer crystal-clear imaging, ensuring every detail is captured for maximum security.</p>
+                            <p>From strategic placement to seamless integration, our expert technicians ensure your CCTV system provides comprehensive coverage and easy accessibility.</p>
+                            <div class="bullet-list">
+                                <h3>Key features include:</h3>
+                                <ul>
+                                    <li>High-resolution 4K and HD cameras for superior clarity.</li>
+                                    <li>Remote access and live viewing via smartphone/tablet.</li>
+                                    <li>Intelligent motion detection and customizable alerts.</li>
+                                    <li>Durable, weather-resistant designs for all environments.</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="btn-group">
+                            <a href="#" class="btn-cta">Learn More About CCTV</a>
+                            <a href="#" class="btn-cta-light-outline">Get a Free Quote</a>
+                        </div>
+                    </div>
+                    <div class="founder-img-wrapper">
+                        <img src="./Images/CCTV Camera Installation.png" alt="Modern outdoor security camera" width="600" height="400" loading="lazy" decoding="async">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Service Section: POS System Integration -->
+        <section id="pos-integration" class="service-info-section">
+            <div class="container">
+                <div class="founder-grid founder-grid-reversed"> <!-- Desktop: Image left, Text right. Mobile: Image top, Text below -->
+                    <div class="founder-content">
+                        <h3 class="founder-title">Seamless <span class="text-accent">POS System</span> Integration</h3>
+                        <div class="content-body">
+                            <p>Enhance your retail security and operational efficiency by integrating your Point-of-Sale (POS) system with your surveillance network. Monitor transactions, prevent theft, and resolve disputes with clear video evidence.</p>
+                            <p>Our integrated solutions provide critical data for loss prevention, employee monitoring, and improving overall business practices.</p>
+                            <div class="bullet-list">
+                                <h3>Benefits include:</h3>
+                                <ul>
+                                    <li>Direct overlay of transaction data onto live video feeds.</li>
+                                    <li>Reduced shrinkage and improved inventory control.</li>
+                                    <li>Quick identification of suspicious activities.</li>
+                                    <li>Enhanced employee accountability and training opportunities.</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="btn-group">
+                            <a href="#" class="btn-cta">Explore POS Solutions</a>
+                            <a href="#" class="btn-cta-light-outline">Request a Demo</a>
+                        </div>
+                    </div>
+                    <div class="founder-img-wrapper">
+                        <img src="./Images/POS System Installation.png" alt="Retail checkout with screen and security camera" width="600" height="400" loading="lazy" decoding="async">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Service Section: Alarm System Installation -->
+        <section id="alarm-systems" class="service-info-section">
+            <div class="container">
+                <div class="founder-grid"> <!-- Desktop: Text left, Image right. Mobile: Image top, Text below -->
+                    <div class="founder-content">
+                        <h3 class="founder-title">Reliable <span class="text-accent">Alarm Systems</span> for Total Protection</h3>
+                        <div class="content-body">
+                            <p>Secure your premises against intrusions with our cutting-edge alarm systems. Designed for instant detection and rapid response, our solutions keep your property safe 24/7.</p>
+                            <p>From wireless sensors to smart home integration, we provide customizable alarm packages tailored to your specific security needs and lifestyle.</p>
+                            <div class="bullet-list">
+                                <h3>Features include:</h3>
+                                <ul>
+                                    <li>24/7 professional monitoring services.</li>
+                                    <li>Wireless, tamper-resistant sensors for doors and windows.</li>
+                                    <li>Integration with smart home devices for unified control.</li>
+                                    <li>Instant alerts to your smartphone in case of an event.</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="btn-group">
+                            <a href="#" class="btn-cta">View Alarm Packages</a>
+                            <a href="#" class="btn-cta-light-outline">Get a Free Quote</a>
+                        </div>
+                    </div>
+                    <div class="founder-img-wrapper">
+                        <img src="./Images/Alarm System Installation.png" alt="Security keypad on a wall" width="600" height="400" loading="lazy" decoding="async">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Service Section: Access Control Systems -->
+        <section id="access-control" class="service-info-section">
+            <div class="container">
+                <div class="founder-grid founder-grid-reversed"> <!-- Desktop: Image left, Text right. Mobile: Image top, Text below -->
+                    <div class="founder-content">
+                        <h3 class="founder-title">Smart <span class="text-accent">Access Control</span> Systems</h3>
+                        <div class="content-body">
+                            <p>Manage and monitor entry points effortlessly with our advanced access control solutions. Restrict access to sensitive areas, track movement, and enhance overall security for your business or residence.</p>
+                            <p>Our scalable systems offer robust protection and flexible management options, adapting to your evolving security requirements.</p>
+                            <div class="bullet-list">
+                                <h3>Our systems offer:</h3>
+                                <ul>
+                                    <li>Biometric access (fingerprint, facial recognition).</li>
+                                    <li>Key card and fob entry systems.</li>
+                                    <li>Remote management and access scheduling.</li>
+                                    <li>Detailed audit trails for entry and exit events.</li>
+                                    <li>Integration with existing security infrastructure.</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="btn-group">
+                            <a href="#" class="btn-cta">Discover Access Solutions</a>
+                            <a href="#" class="btn-cta-light-outline">Request a Demo</a>
+                        </div>
+                    </div>
+                    <div class="founder-img-wrapper">
+                        <img src="./Images/Access Control Systems.png" alt="Key card reader at entrance for access control" width="600" height="400" loading="lazy" decoding="async">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Service Section: Audio Systems Installation -->
+        <section id="audio-systems" class="service-info-section">
+            <div class="container">
+                <div class="founder-grid"> <!-- Desktop: Text left, Image right. Mobile: Image top, Text below -->
+                    <div class="founder-content">
+                        <h3 class="founder-title">Professional <span class="text-accent">Audio Systems</span> Installation</h3>
+                        <div class="content-body">
+                            <p>From background music to public address systems, we design and install high-quality audio solutions that enhance communication and ambiance in commercial spaces. Create the perfect atmosphere or ensure clear announcements.</p>
+                            <p>Our expert team ensures optimal sound distribution and user-friendly controls, tailored to your specific acoustic environment.</p>
+                            <div class="bullet-list">
+                                <h3>Our audio services include:</h3>
+                                <ul>
+                                    <li>Custom-designed soundscapes for retail and hospitality.</li>
+                                    <li>Clear and reliable public address (PA) systems.</li>
+                                    <li>Multi-zone audio control for flexible management.</li>
+                                    <li>Expert calibration and acoustic optimization.</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="btn-group">
+                            <a href="#" class="btn-cta">Explore Audio Services</a>
+                            <a href="#" class="btn-cta-light-outline">Get a Free Quote</a>
+                        </div>
+                    </div>
+                    <div class="founder-img-wrapper">
+                        <img src="./Images/Audio Systems Installation.png" alt="Ceiling speaker for commercial space" width="600" height="400" loading="lazy" decoding="async">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Service Section: Video Doorbell Installation -->
+        <section id="video-doorbells" class="service-info-section">
+            <div class="container">
+                <div class="founder-grid founder-grid-reversed"> <!-- Desktop: Image left, Text right. Mobile: Image top, Text below -->
+                    <div class="founder-content">
+                        <h3 class="founder-title">Enhanced <span class="text-accent">Video Doorbell</span> Security</h3>
+                        <div class="content-body">
+                            <p>Know who's at your door, even when you're away, with our professional video doorbell installations. Enhance front-door security and convenience for your home or business.</p>
+                            <p>Our solutions provide crystal-clear video, two-way audio, and seamless integration with your existing smart home or security system.</p>
+                            <div class="bullet-list">
+                                <h3>Key benefits include:</h3>
+                                <ul>
+                                    <li>High-definition video and wide-angle views.</li>
+                                    <li>Two-way audio communication with visitors.</li>
+                                    <li>Real-time motion alerts to your smartphone.</li>
+                                    <li>Cloud storage options for recorded footage.</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="btn-group">
+                            <a href="#" class="btn-cta">View Video Doorbells</a>
+                            <a href="#" class="btn-cta-light-outline">Get a Free Quote</a>
+                        </div>
+                    </div>
+                    <div class="founder-img-wrapper">
+                        <img src="./Images/Video Doorbell Installation.png" alt="Person interacting with smart doorbell" width="600" height="400" loading="lazy" decoding="async">
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

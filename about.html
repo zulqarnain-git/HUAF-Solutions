@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>HUAF Solutions | About Us - Canada's Trusted Security Experts</title>
+    <meta name="description" content="Learn about HUAF Solutions - Canada's leading security system provider since 2010. Our mission, values, team, and commitment to protecting homes and businesses across Canada.">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome for Icons (Preload to reduce render-blocking) -->
+    <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- SwiperJS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="./images/favicon.png">
+    
+    <style>
+        :root {
+            --primary-orange: #ec9b37;
+            --deep-blue: #012e48;
+            --light-blue: #80bcd4;
+            --darker-blue: #001a2b;
+            --white: #ffffff;
+            --card-white: #ffffff;
+            --nav-text: #1b496e;
+            --huaf-lavender-bg: #eceff9;
+            --huaf-text-dark: #333;
+            --huaf-text-light: #FFFFFF;
+            --shadow-sm: 0 8px 24px rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 20px 35px -12px rgba(0, 0, 0, 0.1);
+            --shadow-btn: 0 8px 18px rgba(236, 155, 55, 0.25);
+            --transition-ease: all 0.35s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            --transition-smooth: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
+        html { scroll-behavior: smooth; }
+        body { 
+            background-color: var(--huaf-lavender-bg);
+            color: var(--huaf-text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        h1, h2, h3 { font-weight: 800; }
+        a { text-decoration: none; color: inherit; transition: var(--transition-smooth); }
+        ul { list-style: none; }
+        .container { max-width: 1300px; margin: 0 auto; padding: 0 40px; }
+        body.menu-open { overflow: hidden; }
+
+        /* Scrollbar styling */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: rgba(0, 0, 0, 0.05); border-radius: 10px; }
+        ::-webkit-scrollbar-thumb { background: var(--primary-orange); border-radius: 10px; min-height: 124px;}
+        ::-webkit-scrollbar-thumb:hover { background: #d48424; }
+
+        /* --- 1. Header Styles (Fixed + Glassmorphism) --- */
+        .site-header {
+            position: fixed; top: 0; left: 0; width: 100%; z-index: 1000;
+            background: rgba(255, 255, 255, 0.96); 
+            backdrop-filter: blur(8px);
+            box-shadow: var(--shadow-sm);
+            border-bottom: 1px solid rgba(128, 188, 212, 0.2);
+            transition: var(--transition-ease);
+        }
+        .nav-container { 
+            max-width: 1440px; margin: 0 auto; padding: 10px 32px;
+            display: flex; justify-content: space-between; align-items: center; gap: 20px;
+            height: 85px; 
+        }
+        .logo { flex-shrink: 0; }
+        .logo img { height: 52px; width: auto; display: block; transition: transform 0.25s ease; }
+        .logo img:hover { transform: scale(1.02); }
+
+        .nav-links { display: flex; gap: 28px; list-style: none; align-items: center; margin: 0; padding: 0; }
+        .nav-links > li { position: relative; }
+        .nav-links > li > a {
+            color: var(--nav-text); font-weight: 700; font-size: 15px; letter-spacing: -0.2px;
+            text-decoration: none; display: flex; align-items: center; gap: 6px;
+            padding: 10px 0; transition: var(--transition-ease); white-space: nowrap;
+        }
+        .nav-links > li > a:hover { color: var(--primary-orange); }
+        .nav-links li a i { font-size: 11px; transition: transform 0.25s; }
+        .has-dropdown:hover > a i { transform: rotate(180deg); }
+
+        .dropdown {
+            position: absolute; top: 100%; left: 0; background: var(--card-white);
+            min-width: 280px; border-radius: 20px; padding: 12px 8px;
+            box-shadow: var(--shadow-md); border: 1px solid rgba(128, 188, 212, 0.25);
+            opacity: 0; visibility: hidden; transform: translateY(12px);
+            transition: var(--transition-ease); backdrop-filter: blur(2px); z-index: 1050;
+        }
+        .has-dropdown:nth-child(2) .dropdown { left: -20px; } 
+        .has-dropdown:nth-child(3) .dropdown { left: -20px; }
+        .has-dropdown:hover .dropdown { opacity: 1; visibility: visible; transform: translateY(0); }
+
+        .dropdown li { list-style: none; margin-bottom: 5px; }
+        .dropdown a {
+            display: flex; align-items: center; gap: 14px; padding: 10px 14px;
+            text-decoration: none; color: var(--deep-blue); font-size: 14px; font-weight: 600;
+            border-radius: 14px; transition: all 0.2s;
+        }
+        .dropdown a .icon-box {
+            width: 34px; height: 34px; background: rgba(128, 188, 212, 0.12);
+            color: var(--deep-blue); display: flex; align-items: center; justify-content: center;
+            border-radius: 12px; font-size: 15px; transition: 0.25s;
+        }
+        .dropdown a:hover {
+            background: linear-gradient(95deg, rgba(236, 155, 55, 0.08), rgba(128, 188, 212, 0.08));
+            color: var(--primary-orange); transform: translateX(5px);
+        }
+        .dropdown a:hover .icon-box { background: var(--primary-orange); color: white; box-shadow: 0 4px 8px rgba(236, 155, 55, 0.2); }
+
+        .nav-right { display: flex; align-items: center; gap: 18px; }
+        .btn-quote-nav {
+            background: var(--primary-orange); color: white; padding: 10px 26px; border-radius: 40px;
+            font-weight: 800; font-size: 14px; text-shadow: 0 1px 2px rgba(0,0,0,0.1); text-decoration: none;
+            box-shadow: var(--shadow-btn); transition: var(--transition-smooth); display: inline-block;
+            letter-spacing: 0.3px; border: 1px solid rgba(255,255,255,0.3);
+        }
+        .btn-quote-nav:hover { background: #d48424; transform: translateY(-2px); box-shadow: 0 12px 22px rgba(236, 155, 55, 0.35); }
+
+        .mobile-toggle { 
+            display: none; font-size: 28px; color: var(--deep-blue); cursor: pointer; z-index: 1100; 
+            transition: var(--transition-ease);
+            width: 44px; height: 44px; border-radius: 30px; align-items: center; justify-content: center;
+        }
+        .menu-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.3); backdrop-filter: blur(4px); z-index: 1040;
+            opacity: 0; visibility: hidden; transition: 0.3s;
+        }
+        .menu-overlay.active { opacity: 1; visibility: visible; }
+                 /* Header Side bar style*/
+        @media screen and (max-width: 1100px) {
+            .nav-container { padding: 12px 24px; }
+            .header-cta, .btn-quote-nav { display: none !important; }
+            .nav-links {
+                position: fixed; top: 0; right: -100%; width: 85%; max-width: 380px; height: 100vh;
+                background: rgba(255, 255, 255, 0.98); backdrop-filter: blur(20px);
+                flex-direction: column; align-items: flex-start; justify-content: flex-start;
+                padding: 100px 30px 40px; gap: 18px;
+                box-shadow: -8px 0 32px rgba(0, 0, 0, 0.08);
+                transition: right 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+                z-index: 1050; overflow-y: auto;
+                border-left: 1px solid rgba(128, 188, 212, 0.3);
+            }
+            .nav-links.active { right: 0; }
+            .nav-links > li { width: 100%; border-bottom: 1px solid rgba(128, 188, 212, 0.2); }
+            .nav-links > li:last-child { border-bottom: none; }
+            .nav-links > li > a { 
+                padding: 14px 0; font-size: 17px; font-weight: 700; width: 100%; 
+                justify-content: space-between; color: var(--deep-blue);
+            }
+            .nav-links > li > a:hover { color: var(--primary-orange); }
+
+            .dropdown {
+                position: static; opacity: 1; visibility: visible; transform: none;
+                box-shadow: none; background: rgba(236, 155, 55, 0.04); 
+                padding: 8px 0 8px 20px; margin-top: 5px; width: 100%; min-width: auto;
+                border: none; display: none; 
+                border-left: 3px solid var(--primary-orange); border-radius: 0 12px 12px 0;
+                transition: none;
+            }
+            .has-dropdown.active .dropdown { display: block !important; }
+            .dropdown a { padding: 12px 12px; font-size: 14px; color: var(--deep-blue); }
+            .dropdown a .icon-box { background: rgba(128, 188, 212, 0.2); }
+            .mobile-toggle { display: flex; }
+            .logo img { height: 46px; }
+            .has-dropdown.active > a i { transform: rotate(180deg); }
+            .has-dropdown > a i { transition: transform 0.25s; }
+        }
+        @media (max-width: 1024px) {
+            .nav-container { padding: 12px 24px; }
+            .btn-quote-nav { display: none !important; }
+            .nav-links {
+                position: fixed; top: 0; right: -100%; width: 85%; max-width: 380px; height: 100vh;
+                background: rgba(255,255,255,0.98);
+                flex-direction: column; align-items: flex-start;
+                padding: 100px 30px 40px;
+                transition: right 0.4s;
+                z-index: 1050;
+            }
+            .nav-links.active { right: 0; }
+            .mobile-toggle { display: flex; }
+            .dropdown {
+                position: static; opacity: 1; visibility: visible; transform: none;
+                display: none; padding-left: 20px;
+                box-shadow: none;
+            }
+            .has-dropdown.active .dropdown { display: block; }
+            .split-layout { grid-template-columns: 1fr; gap: 30px; }
+
+            /* Footer */
+            .footer-grid { grid-template-columns: 1fr 1fr; gap: 40px; }
+            .footer-col:nth-child(1) { grid-column: 1 / -1; }
+        }
+        @media (max-width: 768px) {
+            .container { padding: 0 20px; }
+            .stats-grid { grid-template-columns: 1fr 1fr; gap: 15px; padding: 30px 20px; }
+            /* Footer */
+            .main-footer { padding: 60px 0 20px; }
+            .footer-grid { grid-template-columns: 1fr; gap: 30px; margin-bottom: 30px; padding-bottom: 20px; }
+            .footer-col h3 { margin-bottom: 15px; font-size: 1.15rem; }
+            .footer-about .logo img { margin-bottom: 15px; }
+            #torontoMap { height: 350px; }
+            .contact-form-card { padding: 25px; }
+        }
+
+        /* About Hero Section */
+        .about-hero {
+            background-size: cover !important;
+            background-position: center !important;
+            padding-top: 150px;
+            padding-bottom: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            width: 100%;
+            margin-top: 85px;
+            position: relative;
+        }
+        .about-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.55);
+            z-index: 1;
+        }
+        .about-hero h1 {
+            font-size: 70px;
+            text-transform: uppercase;
+            color: #fff;
+            letter-spacing: 3px;
+            font-weight: 800;
+            position: relative;
+            z-index: 2;
+            text-shadow: 0 5px 20px rgba(0,0,0,0.4);
+        }
+        .hero-tagline {
+            position: relative;
+            z-index: 2;
+            margin-top: 20px;
+            font-size: 1.3rem;
+            color: rgba(255,255,255,0.95);
+            font-weight: 500;
+        }
+
+        @media (max-width: 768px) {
+            .about-hero h1 { font-size: 40px; letter-spacing: 2px; }
+            .about-hero { padding-top: 120px; padding-bottom: 80px; }
+            .hero-tagline { font-size: 1rem; }
+        }
+
+        /* Section Common */
+        section { padding: 80px 0; }
+        .section-heading {
+            font-size: clamp(2rem, 4vw, 2.8rem);
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 20px;
+            color: var(--deep-blue);
+        }
+        .section-subheading {
+            font-size: 1.1rem;
+            text-align: center;
+            color: #4a5b6e;
+            max-width: 750px;
+            margin: 0 auto 55px;
+        }
+        .text-accent { color: var(--primary-orange); }
+
+        /* About Content */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+        .about-text p {
+            margin-bottom: 20px;
+            color: #555;
+        }
+        .about-image {
+            border-radius: 28px;
+            overflow: hidden;
+            box-shadow: 0 20px 35px rgba(0,0,0,0.1);
+        }
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* Mission Vision Section */
+        .mission-vision {
+            background: var(--deep-blue);
+            color: white;
+        }
+        .mission-vision .section-heading { color: white; }
+        .mv-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px;
+            margin-top: 40px;
+        }
+        .mv-card {
+            background: rgba(255,255,255,0.08);
+            border-radius: 28px;
+            padding: 40px;
+            text-align: center;
+            transition: 0.3s;
+        }
+        .mv-card:hover { transform: translateY(-5px); background: rgba(255,255,255,0.12); }
+        .mv-icon {
+            width: 80px;
+            height: 80px;
+            background: rgba(236,155,55,0.15);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            font-size: 38px;
+            color: var(--primary-orange);
+        }
+        .mv-card h3 { font-size: 1.8rem; margin-bottom: 15px; }
+        .mv-card p { color: rgba(255,255,255,0.8); line-height: 1.7; }
+
+        /* Values Section */
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        .value-card {
+            background: white;
+            border-radius: 24px;
+            padding: 35px 25px;
+            text-align: center;
+            transition: 0.3s;
+            box-shadow: 0 12px 28px rgba(0,0,0,0.05);
+        }
+        .value-card:hover { transform: translateY(-5px); box-shadow: 0 20px 35px rgba(0,0,0,0.1); }
+        .value-icon {
+            width: 70px;
+            height: 70px;
+            background: rgba(236,155,55,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 32px;
+            color: var(--primary-orange);
+        }
+        .value-card h3 { font-size: 1.4rem; margin-bottom: 12px; }
+        .value-card p { color: #666; }
+
+        /* Stats Section */
+        .stats-section {
+            background: linear-gradient(135deg, var(--deep-blue), var(--darker-blue));
+            color: white;
+            text-align: center;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            margin-top: 20px;
+        }
+        .stat-item h3 { font-size: 3rem; font-weight: 800; color: var(--primary-orange); margin-bottom: 10px; }
+        .stat-item p { font-size: 1.1rem; opacity: 0.9; }
+
+        /* Team Section */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 35px;
+            margin-top: 40px;
+        }
+        .team-card {
+            background: white;
+            border-radius: 28px;
+            overflow: hidden;
+            text-align: center;
+            transition: 0.3s;
+            box-shadow: 0 12px 28px rgba(0,0,0,0.05);
+        }
+        .team-card:hover { transform: translateY(-8px); box-shadow: 0 20px 35px rgba(0,0,0,0.1); }
+        .team-image {
+            height: 280px;
+            background-size: cover;
+            background-position: center;
+        }
+        .team-card h3 { font-size: 1.4rem; margin-top: 25px; margin-bottom: 5px; }
+        .team-card p { color: var(--primary-orange); font-weight: 600; margin-bottom: 15px; }
+        .team-card .bio { padding: 0 20px 25px; color: #666; font-size: 0.9rem; }
+
+        /* Certifications */
+        .certifications-section {
+            background: var(--huaf-lavender-bg);
+        }
+        .certs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+            text-align: center;
+        }
+        .cert-item {
+            background: white;
+            border-radius: 20px;
+            padding: 30px 20px;
+            transition: 0.3s;
+        }
+        .cert-item:hover { transform: translateY(-5px); }
+        .cert-item i { font-size: 50px; color: var(--primary-orange); margin-bottom: 15px; }
+        .cert-item h4 { font-size: 1.1rem; margin-bottom: 5px; }
+        .cert-item p { font-size: 0.85rem; color: #666; }
+
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, var(--deep-blue), var(--darker-blue));
+            color: white;
+            text-align: center;
+            padding: 80px 0;
+        }
+        .cta-section h2 { font-size: 2.5rem; margin-bottom: 20px; }
+        .cta-section p { margin-bottom: 30px; opacity: 0.9; }
+        .btn-large {
+            background: var(--primary-orange);
+            color: white;
+            padding: 16px 40px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            display: inline-block;
+            transition: 0.3s;
+        }
+        .btn-large:hover { background: #d48424; transform: translateY(-3px); }
+
+            /* Footer */
+        .main-footer {
+            background-color: var(--darker-blue);
+            padding: 80px 0 30px;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.95rem;
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr repeat(3, 1fr);
+            gap: 40px;
+            margin-bottom: 50px;
+            padding-bottom: 40px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .footer-about .logo img {
+            height: 50px;
+            margin-bottom: 20px;
+        }
+        .footer-about p { line-height: 1.7; }
+        .footer-col h3 {
+            font-size: 1.25rem;
+            color: var(--huaf-text-light);
+            margin-bottom: 25px;
+            font-weight: 700;
+        }
+        .footer-col ul { list-style: none; padding: 0; }
+        .footer-col ul li { margin-bottom: 12px; }
+        .footer-col ul li a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: color 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .footer-col ul li a:hover {
+            color: var(--primary-orange);
+            transform: translateX(5px);
+        }
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+        }
+        .social-links a {
+            color: var(--huaf-text-light);
+            font-size: 1.3rem;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+        .social-links a:hover {
+            background: var(--primary-orange);
+            transform: translateY(-3px) scale(1.1);
+        }
+        .footer-bottom {
+            text-align: center;
+            font-size: 0.85rem;
+        }
+        .footer-bottom p { margin: 0; }
+        .footer-bottom a {
+            color: var(--light-blue);
+            text-decoration: none;
+        }
+        .footer-bottom a:hover { text-decoration: underline; }
+
+        @media (max-width: 1024px) {
+            .nav-container { padding: 12px 24px; }
+            .btn-quote-nav { display: none !important; }
+            .nav-links {
+                position: fixed; top: 0; right: -100%; width: 85%; max-width: 380px; height: 100vh;
+                background: rgba(255,255,255,0.98);
+                flex-direction: column; align-items: flex-start;
+                padding: 100px 30px 40px;
+                transition: right 0.4s;
+                z-index: 1050;
+            }
+            .nav-links.active { right: 0; }
+            .mobile-toggle { display: flex; }
+            .dropdown {
+                position: static; opacity: 1; visibility: visible; transform: none;
+                display: none; padding-left: 20px;
+                box-shadow: none;
+            }
+            .has-dropdown.active .dropdown { display: block; }
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+            .about-content { grid-template-columns: 1fr; gap: 30px; }
+            .mv-grid { grid-template-columns: 1fr; }
+            .stats-grid { grid-template-columns: 1fr 1fr; gap: 20px; }
+        }
+        @media (max-width: 768px) {
+            .container { padding: 0 20px; }
+            .footer-grid { grid-template-columns: 1fr; }
+            .stats-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Header -->
+<header class="site-header">
+    <div class="nav-container">
+        <div class="logo">
+           <a href="index.html"><img src="./assets/logo-2.png" alt="HUAF Logo" onerror="this.src='https://placehold.co/180x50?text=HUAF+SOLUTIONS'"></a>
+        </div>
+
+        <ul class="nav-links" id="navLinks">
+            <li><a href="index.html">Home</a></li>
+            
+            <li class="has-dropdown">
+                <!-- Changed href and added ARIA attributes -->
+                <a href="#services-menu" class="dropdown-toggle" role="button" aria-haspopup="true" aria-expanded="false">Services <i class="fas fa-chevron-down"></i></a>
+                <ul class="dropdown">
+                    <li><a href="CCTV Camera Installation.html"><span class="icon-box"><i class="fas fa-camera"></i></span> CCTV Installation</a></li>
+                    <li><a href=""><span class="icon-box"><i class="fas fa-desktop"></i></span> POS Installation</a></li>
+                    <li><a href=""><span class="icon-box"><i class="fas fa-bell"></i></span> Alarm Systems</a></li>
+                    <li><a href=""><span class="icon-box"><i class="fas fa-key"></i></span> Access Control</a></li>
+                    <li><a href=""><span class="icon-box"><i class="fas fa-volume-up"></i></span> Audio Systems</a></li>
+                    <li><a href=""><span class="icon-box"><i class="fas fa-door-closed"></i></span> Video Doorbell</a></li>
+                </ul>
+            </li>
+
+            <li class="has-dropdown">
+               <!-- Changed href and added ARIA attributes -->
+               <a href="#industries-menu" class="dropdown-toggle" role="button" aria-haspopup="true" aria-expanded="false">Industries <i class="fas fa-chevron-down"></i></a>
+                <ul class="dropdown">
+                    <li><a href="home security.html"><span class="icon-box"><i class="fas fa-home"></i></span> Home Security</a></li>
+                    <li><a href="Business Commercial Security.html"><span class="icon-box"><i class="fas fa-building"></i></span> Business Security</a></li>
+                    <li><a href="Retail Security.html"><span class="icon-box"><i class="fas fa-shopping-bag"></i></span> Retail Security</a></li>
+                    <li><a href="Healthcare security.html"><span class="icon-box"><i class="fas fa-hospital-user"></i></span> Healthcare Security</a></li>
+                    <li><a href="Education Security.html"><span class="icon-box"><i class="fas fa-university"></i></span> Education Security</a></li>
+                </ul>
+            </li>
+
+            <li class="has-dropdown">
+               <!-- Changed href and added ARIA attributes -->
+               <a href="#industries-menu" class="dropdown-toggle" role="button" aria-haspopup="true" aria-expanded="false">Service Areas <i class="fas fa-chevron-down"></i></a>
+                <ul class="dropdown">
+                    <li><a href="toronto.html"><span class="icon-box"><i class="fas fa-location-dot"></i></span> Toronto</a></li>
+                    <li><a href="Mississauga.html"><span class="icon-box"><i class="fas fa-location-dot"></i></span> Mississauga</a></li>
+                    <li><a href="Ontario.html"><span class="icon-box"><i class="fas fa-location-dot"></i></span> Ontario</a></li>
+                    <li><a href="Quebec.html"><span class="icon-box"><i class="fas fa-location-dot"></i></span> Quebec</a></li>
+                    <li><a href="British Columbia.html"><span class="icon-box"><i class="fas fa-location-dot"></i></span> British Columbia</a></li>
+                </ul>
+            </li>
+            
+            <li><a href="./about.html">About</a></li>
+            <li><a href="contact us.html">Contact</a></li>
+        </ul>
+
+        <div class="nav-right">
+            <div class="header-cta">
+                <a href="#" class="btn-quote-nav"> Get a Quote</a>
+            </div>
+            <div class="mobile-toggle" id="menuBtn">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+        </div>
+    </div>
+    <!-- overlay for mobile close -->
+    <div class="menu-overlay" id="menuOverlay"></div>
+</header>
+
+<main>
+    <!-- About Hero Section -->
+    <div class="about-hero" style="background: url('https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=2070&auto=format') no-repeat center center; background-size: cover;">
+        <div>
+            <h1>About Us</h1>
+            <div class="hero-tagline">Canada's Leading Security Solutions Provider Since 2010</div>
+        </div>
+    </div>
+
+    <!-- About Content Section -->
+    <section>
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2 class="section-heading" style="text-align: left; margin-bottom: 25px;">Who We <span class="text-accent">Are</span></h2>
+                    <p>HUAF Solutions is a premier provider of security and surveillance systems across Canada. Founded in 2010, we have grown from a small family-owned business to one of the most trusted names in the security industry, serving thousands of homes and businesses nationwide.</p>
+                    <p>Our mission is simple: to provide cutting-edge security solutions that give our clients complete peace of mind. We combine industry-leading technology with exceptional customer service to deliver systems that are reliable, easy to use, and tailored to each client's unique needs.</p>
+                    <p>With over 15 years of experience, our team of certified technicians has installed thousands of security systems across residential homes, commercial buildings, educational institutions, healthcare facilities, restaurants, and retail stores.</p>
+                    <p>We are proud to be a Canadian company serving Canadians, with offices in Toronto, Mississauga, and service coverage across Ontario, Quebec, and British Columbia.</p>
+                </div>
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?q=80&w=2070&auto=format" alt="HUAF Solutions Team">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mission & Vision Section -->
+    <section class="mission-vision">
+        <div class="container">
+            <h2 class="section-heading">Our <span class="text-accent">Mission & Vision</span></h2>
+            <div class="mv-grid">
+                <div class="mv-card">
+                    <div class="mv-icon"><i class="fas fa-bullseye"></i></div>
+                    <h3>Our Mission</h3>
+                    <p>To protect what matters most to our clients by delivering innovative, reliable, and affordable security solutions. We are committed to exceeding expectations through exceptional service, cutting-edge technology, and unwavering integrity.</p>
+                </div>
+                <div class="mv-card">
+                    <div class="mv-icon"><i class="fas fa-eye"></i></div>
+                    <h3>Our Vision</h3>
+                    <p>To become Canada's most trusted security partner, recognized for our commitment to excellence, innovation, and community safety. We envision a future where every home and business has access to world-class security.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Core Values Section -->
+    <section>
+        <div class="container">
+            <h2 class="section-heading">Our Core <span class="text-accent">Values</span></h2>
+            <p class="section-subheading">The principles that guide everything we do.</p>
+            <div class="values-grid">
+                <div class="value-card">
+                    <div class="value-icon"><i class="fas fa-shield-alt"></i></div>
+                    <h3>Integrity</h3>
+                    <p>We operate with honesty and transparency in every interaction, from sales to installation to support.</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon"><i class="fas fa-star"></i></div>
+                    <h3>Excellence</h3>
+                    <p>We strive for excellence in every project, using only the highest quality equipment and installation practices.</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon"><i class="fas fa-users"></i></div>
+                    <h3>Customer Focus</h3>
+                    <p>Our clients are at the center of everything we do. Their safety and satisfaction are our top priorities.</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon"><i class="fas fa-lightbulb"></i></div>
+                    <h3>Innovation</h3>
+                    <p>We continuously evolve with the latest security technology to provide cutting-edge solutions.</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon"><i class="fas fa-handshake"></i></div>
+                    <h3>Community</h3>
+                    <p>We believe in giving back to the communities we serve and building lasting relationships.</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon"><i class="fas fa-certificate"></i></div>
+                    <h3>Quality</h3>
+                    <p>We never compromise on quality — from our products to our people to our service delivery.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-section">
+        <div class="container">
+            <h2 class="section-heading" style="color: white;">HUAF By The <span class="text-accent">Numbers</span></h2>
+            <div class="stats-grid">
+                <div class="stat-item"><h3>10,000+</h3><p>Homes Protected</p></div>
+                <div class="stat-item"><h3>5,000+</h3><p>Businesses Secured</p></div>
+                <div class="stat-item"><h3>500+</h3><p>Schools & Institutions</p></div>
+                <div class="stat-item"><h3>99%</h3><p>Customer Satisfaction</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Leadership Team Section -->
+    <section>
+        <div class="container">
+            <h2 class="section-heading">Our <span class="text-accent">Leadership Team</span></h2>
+            <p class="section-subheading">Dedicated professionals committed to your safety.</p>
+            <div class="team-grid">
+                <div class="team-card">
+                    <div class="team-image" style="background-image: url('https://images.unsplash.com/photo-1580489944761-15a19d654956?q=80&w=1961&auto=formatt');"></div>
+                    <h3>Ahmed Hussain</h3>
+                    <p>Founder & CEO</p>
+                    <div class="bio">With over 20 years of experience in security technology, Ahmed founded HUAF Solutions with a vision to provide world-class security to Canadian homes and businesses.</div>
+                </div>
+                <div class="team-card">
+                    <div class="team-image" style="background-image: url('https://images.unsplash.com/photo-1580489944761-15a19d654956?q=80&w=1961&auto=format');"></div>
+                    <h3>Sarah Khan</h3>
+                    <p>Operations Director</p>
+                    <div class="bio">Sarah oversees all installation projects, ensuring quality, timeliness, and customer satisfaction across every deployment.</div>
+                </div>
+                <div class="team-card">
+                    <div class="team-image" style="background-image: url('https://images.unsplash.com/photo-1580489944761-15a19d654956?q=80&w=1961&auto=format');"></div>
+                    <h3>Jennifer Lee</h3>
+                    <p>Customer Success Manager</p>
+                    <div class="bio">Jennifer ensures every client receives exceptional support and service throughout their journey with HUAF.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Certifications Section -->
+    <section class="certifications-section">
+        <div class="container">
+            <h2 class="section-heading">Our <span class="text-accent">Certifications</span></h2>
+            <p class="section-subheading">Proud members of industry-leading organizations.</p>
+            <div class="certs-grid">
+                <div class="cert-item"><i class="fas fa-certificate"></i><h4>CSA Certified</h4><p>Canadian Standards Association</p></div>
+                <div class="cert-item"><i class="fas fa-shield-haltered"></i><h4>UL Listed</h4><p>Underwriters Laboratories</p></div>
+                <div class="cert-item"><i class="fas fa-building"></i><h4>BBB Accredited</h4><p>A+ Rating</p></div>
+                <div class="cert-item"><i class="fas fa-lock"></i><h4>ISO 9001</h4><p>Quality Management</p></div>
+                <div class="cert-item"><i class="fas fa-chart-line"></i><h4>SIA Member</h4><p>Security Industry Association</p></div>
+                <div class="cert-item"><i class="fas fa-handshake"></i><h4>CSA Member</h4><p>Canadian Security Association</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us Section -->
+    <section>
+        <div class="container">
+            <h2 class="section-heading">Why Choose <span class="text-accent">HUAF Solutions</span></h2>
+            <p class="section-subheading">What makes us Canada's preferred security partner.</p>
+            <div class="values-grid">
+                <div class="value-card">
+                    <div class="value-icon"><i class="fas fa-clock"></i></div>
+                    <h3>15+ Years Experience</h3>
+                    <p>Over a decade of protecting Canadian homes and businesses with proven expertise.</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon"><i class="fas fa-tools"></i></div>
+                    <h3>Licensed Technicians</h3>
+                    <p>All our technicians are certified, background-checked, and fully insured.</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon"><i class="fas fa-headset"></i></div>
+                    <h3>24/7 Support</h3>
+                    <p>Round-the-clock customer service and emergency support when you need it most.</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon"><i class="fas fa-map-marked-alt"></i></div>
+                    <h3>Nationwide Coverage</h3>
+                    <p>Serving clients across Ontario, Quebec, and British Columbia.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <h2>Ready to Secure Your Property?</h2>
+            <p>Join thousands of satisfied clients who trust HUAF Solutions for their security needs.</p>
+            <a href="#" class="btn-large"><i class="fas fa-shield-alt"></i> Get Your Free Quote Today</a>
+        </div>
+    </section>
+</main>
+
+<!-- Footer -->
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col footer-about">
+                    <a href="./index.html" class="logo">
+                        <img src="./assets/logo-2.png" alt="HUAF Solutions Logo" onerror="this.src='https://placehold.co/180x50?text=HUAF+SOLUTIONS'">
+                    </a>
+                    <p>Protecting what matters most with cutting-edge security and surveillance solutions across Canada.</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="./index.html">Home</a></li>
+                        <li><a href="./about.html">About Us</a></li>
+                        <li><a href="./services.html">Services</a></li>
+                        <li><a href="./index.html#features">Why Choose Us</a></li>
+                        <li><a href="./index.html#testimonials">Testimonials</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h3>Our Services</h3>
+                    <ul>
+                        <li><a href="./cctv-installation.html"><i class="fas fa-camera"></i> CCTV Installation</a></li>
+                        <li><a href="./alarm-systems.html"><i class="fas fa-bell"></i> Alarm Systems</a></li>
+                        <li><a href="./access-control.html"><i class="fas fa-key"></i> Access Control</a></li>
+                        <li><a href="./pos-installation.html"><i class="fas fa-desktop"></i> POS Integration</a></li>
+                        <li><a href="./video-doorbell.html"><i class="fas fa-door-closed"></i> Video Doorbells</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h3>Contact Us</h3>
+                    <ul>
+                        <li><a href="https://maps.google.com/?q=Your+Business+Address" target="_blank" rel="noopener noreferrer"><i class="fas fa-map-marker-alt"></i> 123 Security Blvd, Toronto</a></li>
+                        <li><a href="tel:+16475328555"><i class="fas fa-phone-alt"></i> +1 (647)-532-8555</a></li>
+                        <li><a href="mailto:info@huafsolutions.com"><i class="fas fa-envelope"></i> info@huafsolutions.com</a></li>
+                        <li><a><i class="fas fa-clock"></i> Mon-Fri: 9AM - 5PM</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Huaf Solutions. All rights reserved.<a href="#" target="_blank"></a></p>
+            </div>
+        </div>
+    </footer>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Mobile Menu Elements
+        const menuBtn = document.getElementById('menuBtn');
+        const navLinks = document.getElementById('navLinks');
+        const menuOverlay = document.getElementById('menuOverlay');
+        const body = document.body;
+        const dropdownToggles = document.querySelectorAll('.has-dropdown > .dropdown-toggle');
+
+        // Toggle mobile menu
+        function toggleMobileMenu() {
+            navLinks.classList.toggle('active');
+            menuOverlay.classList.toggle('active');
+            body.classList.toggle('menu-open');
+            
+            if (!navLinks.classList.contains('active')) {
+                dropdownToggles.forEach(toggle => {
+                    toggle.closest('.has-dropdown').classList.remove('active');
+                    toggle.setAttribute('aria-expanded', 'false');
+                });
+            }
+        }
+
+        menuBtn.addEventListener('click', toggleMobileMenu);
+        menuOverlay.addEventListener('click', toggleMobileMenu);
+
+        // Mobile dropdown handling
+        dropdownToggles.forEach(toggle => {
+            toggle.addEventListener('click', function(event) {
+                if (window.innerWidth <= 1100) {
+                    event.preventDefault();
+                    const parentLi = this.closest('.has-dropdown');
+                    const isExpanded = parentLi.classList.contains('active');
+
+                    dropdownToggles.forEach(otherToggle => {
+                        const otherParentLi = otherToggle.closest('.has-dropdown');
+                        if (otherParentLi !== parentLi && otherParentLi.classList.contains('active')) {
+                            otherParentLi.classList.remove('active');
+                            otherToggle.setAttribute('aria-expanded', 'false');
+                        }
+                    });
+                    
+                    parentLi.classList.toggle('active');
+                    this.setAttribute('aria-expanded', !isExpanded);
+                }
+            });
+        });
+
+        // Reset on resize
+        window.addEventListener('resize', function() {
+            if (window.innerWidth > 1100) {
+                navLinks.classList.remove('active');
+                menuOverlay.classList.remove('active');
+                body.classList.remove('menu-open');
+                
+                dropdownToggles.forEach(toggle => {
+                    toggle.closest('.has-dropdown').classList.remove('active');
+                    toggle.setAttribute('aria-expanded', 'false');
+                });
+            }
+        });
+    });
+    // FAQ Accordion
+    document.querySelectorAll('.faq-question').forEach(question => {
+        question.addEventListener('click', () => {
+            const faqItem = question.closest('.faq-item');
+            document.querySelectorAll('.faq-item.active').forEach(item => {
+                if (item !== faqItem) item.classList.remove('active');
+            });
+            faqItem.classList.toggle('active');
+        });
+    });
+</script>
+</body>
+</html>

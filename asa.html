@@ -1,0 +1,998 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>HUAF Solutions | Alarm System Installation</title>
+    <meta name="description" content="Professional Alarm System Installation in Canada. Secure your property with 24/7 monitoring, smart sensors, and instant mobile alerts. Get a free quote today.">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome for Icons (Preload to reduce render-blocking) -->
+    <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        /* --- HUAF Solutions Color Variables --- */
+        :root {
+            --primary-orange: #ec9b37; /* Main accent color */
+            --deep-blue: #012e48; /* Main dark background/text color */
+            --light-blue: #80bcd4; /* Secondary accent for icons/tints */
+            --darker-blue: #001a2b; /* Even darker blue for footer/darkest elements */
+            --white: #ffffff;
+            --card-white: #ffffff; /* Card backgrounds (header, dropdown) */
+            --nav-text: #1b496e; /* Dark blue text for white header nav */
+            --huaf-lavender-bg: #eceff9; /* Light background for general sections */
+
+            /* Text Colors based on background context */
+            --huaf-text-dark: #333; /* For text on light backgrounds */
+            --huaf-text-light: #FFFFFF; /* For text on dark backgrounds */
+
+            /* Shadows & Transitions */
+            --shadow-sm: 0 8px 24px rgba(0, 0, 0, 0.05); /* Header shadow */
+            --shadow-md: 0 20px 35px -12px rgba(0, 0, 0, 0.1); /* Desktop dropdown shadow */
+            --shadow-btn: 0 8px 18px rgba(236, 155, 55, 0.25); /* Orange button shadow */
+            --shadow-card-dark: 0 30px 60px rgba(0,0,0,0.3); /* Form card shadow on dark bg */
+            --shadow-card-light: 0 15px 40px rgba(0, 0, 0, 0.08); /* Card shadow on light bg */
+            --transition-ease: all 0.35s cubic-bezier(0.2, 0.9, 0.4, 1.1); /* Header/dropdown transitions */
+            --transition-smooth: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1); /* Button/hero element transitions */
+        }
+
+        /* --- Global Base Styles --- */
+        * { 
+            margin: 0; padding: 0; box-sizing: border-box; 
+            font-family: 'Plus Jakarta Sans', sans-serif; 
+        }
+        html { scroll-behavior: smooth; }
+        body { 
+            background-color: var(--huaf-lavender-bg); /* Default light background for the page */
+            color: var(--huaf-text-dark); /* Default dark text on light background */
+            line-height: 1.6; 
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        h1, h2, h3 { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; }
+        a { text-decoration: none; color: inherit; transition: var(--transition-smooth); }
+        ul { list-style: none; }
+        .container { max-width: 1300px; margin: 0 auto; padding: 0 40px; }
+
+        /* Prevent body scrolling when mobile menu is open */
+        body.menu-open {
+            overflow: hidden;
+        }
+
+        /* Scrollbar styling */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: rgba(0, 0, 0, 0.05); border-radius: 10px; }
+        ::-webkit-scrollbar-thumb { background: var(--primary-orange); border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #d48424; }
+
+        /* --- 1. Header Styles (Fixed + Glassmorphism) --- */
+        .site-header {
+            position: fixed; top: 0; left: 0; width: 100%; z-index: 1000;
+            background: rgba(255, 255, 255, 0.96); 
+            backdrop-filter: blur(8px);
+            box-shadow: var(--shadow-sm);
+            border-bottom: 1px solid rgba(128, 188, 212, 0.2);
+            transition: var(--transition-ease);
+        }
+        .nav-container { 
+            max-width: 1440px; margin: 0 auto; padding: 10px 32px;
+            display: flex; justify-content: space-between; align-items: center; gap: 20px;
+            height: 85px; 
+        }
+        .logo { flex-shrink: 0; }
+        .logo img { height: 52px; width: auto; display: block; transition: transform 0.25s ease; }
+        .logo img:hover { transform: scale(1.02); }
+
+        .nav-links { display: flex; gap: 28px; list-style: none; align-items: center; margin: 0; padding: 0; }
+        .nav-links > li { position: relative; }
+        .nav-links > li > a {
+            color: var(--nav-text); font-weight: 700; font-size: 15px; letter-spacing: -0.2px;
+            text-decoration: none; display: flex; align-items: center; gap: 6px;
+            padding: 10px 0; transition: var(--transition-ease); white-space: nowrap;
+        }
+        .nav-links > li > a:hover { color: var(--primary-orange); }
+        .nav-links li a i { font-size: 11px; transition: transform 0.25s; }
+        .has-dropdown:hover > a i { transform: rotate(180deg); }
+
+        .dropdown {
+            position: absolute; top: 100%; left: 0; background: var(--card-white);
+            min-width: 280px; border-radius: 20px; padding: 12px 8px;
+            box-shadow: var(--shadow-md); border: 1px solid rgba(128, 188, 212, 0.25);
+            opacity: 0; visibility: hidden; transform: translateY(12px);
+            transition: var(--transition-ease); backdrop-filter: blur(2px); z-index: 1050;
+        }
+        .has-dropdown:nth-child(2) .dropdown { left: -20px; } 
+        .has-dropdown:nth-child(3) .dropdown { left: -20px; }
+        .has-dropdown:hover .dropdown { opacity: 1; visibility: visible; transform: translateY(0); }
+
+        .dropdown li { list-style: none; margin-bottom: 5px; }
+        .dropdown a {
+            display: flex; align-items: center; gap: 14px; padding: 10px 14px;
+            text-decoration: none; color: var(--deep-blue); font-size: 14px; font-weight: 600;
+            border-radius: 14px; transition: all 0.2s;
+        }
+        .dropdown a .icon-box {
+            width: 34px; height: 34px; background: rgba(128, 188, 212, 0.12);
+            color: var(--deep-blue); display: flex; align-items: center; justify-content: center;
+            border-radius: 12px; font-size: 15px; transition: 0.25s;
+        }
+        .dropdown a:hover {
+            background: linear-gradient(95deg, rgba(236, 155, 55, 0.08), rgba(128, 188, 212, 0.08));
+            color: var(--primary-orange); transform: translateX(5px);
+        }
+        .dropdown a:hover .icon-box { background: var(--primary-orange); color: white; box-shadow: 0 4px 8px rgba(236, 155, 55, 0.2); }
+
+        .nav-right { display: flex; align-items: center; gap: 18px; }
+        .btn-quote-nav {
+            background: var(--primary-orange); color: white; padding: 10px 26px; border-radius: 40px;
+            font-weight: 800; font-size: 14px; text-shadow: 0 1px 2px rgba(0,0,0,0.1); text-decoration: none;
+            box-shadow: var(--shadow-btn); transition: var(--transition-smooth); display: inline-block;
+            letter-spacing: 0.3px; border: 1px solid rgba(255,255,255,0.3);
+        }
+        .btn-quote-nav:hover { background: #d48424; transform: translateY(-2px); box-shadow: 0 12px 22px rgba(236, 155, 55, 0.35); }
+
+        .mobile-toggle { 
+            display: none; font-size: 28px; color: var(--deep-blue); cursor: pointer; z-index: 1100; 
+            transition: var(--transition-ease);
+            width: 44px; height: 44px; border-radius: 30px; align-items: center; justify-content: center;
+        }
+        .menu-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.3); backdrop-filter: blur(4px); z-index: 1040;
+            opacity: 0; visibility: hidden; transition: 0.3s;
+        }
+        .menu-overlay.active { opacity: 1; visibility: visible; }
+
+        /* --- New CCTV Service Page Hero Section --- */
+        .cctv-hero-section {
+            background-color: var(--deep-blue); /* Dark blue background */
+            padding: 120px 0 80px; /* Adjusted top padding for fixed header */
+            color: var(--huaf-text-light);
+            margin-top: 85px; /* Push content below fixed header */
+            position: relative;
+            z-index: 1;
+        }
+        .cctv-hero-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr; /* Content left, Form right */
+            gap: 60px;
+            align-items: center;
+        }
+        .cctv-hero-content h1 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 25px;
+            letter-spacing: -1.5px;
+        }
+        .cctv-hero-content h1 span.highlight { color: var(--primary-orange); }
+        .cctv-hero-content p {
+            font-size: 1.15rem;
+            color: rgba(255, 255, 255, 0.85);
+            margin-bottom: 40px;
+            max-width: 580px;
+        }
+        .cctv-hero-btns {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        /* Buttons for CCTV Hero (specific styling) */
+        .btn-cctv-hero-main { /* Custom class for the solid orange button in CCTV hero */
+            background: var(--primary-orange); 
+            color: white;
+            padding: 18px 40px; 
+            border-radius: 14px; 
+            font-weight: 700;
+            text-decoration: none;
+            box-shadow: 0 10px 20px rgba(236, 155, 55, 0.2);
+            transition: var(--transition-smooth);
+            display: inline-block;
+        }
+        .btn-cctv-hero-main:hover { transform: translateY(-5px); background: #f1a54a; }
+
+        .btn-cctv-hero-outline { /* Custom class for the outline button in CCTV hero */
+            background: transparent;
+            color: var(--huaf-text-light); /* White text for outline button in dark hero */
+            padding: 18px 40px;
+            border-radius: 14px;
+            font-weight: 700;
+            text-decoration: none;
+            border: 2px solid var(--primary-orange);
+            transition: var(--transition-smooth);
+            display: inline-block;
+        }
+        .btn-cctv-hero-outline:hover {
+            background: var(--primary-orange);
+            color: white;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(236, 155, 55, 0.2);
+        }
+
+        .cctv-hero-form-card {
+            background: rgba(255, 255, 255, 0.05); 
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 35px; 
+            border-radius: 35px; 
+            backdrop-filter: blur(20px);
+            box-shadow: var(--shadow-card-dark);
+            width: 100%;
+        }
+        .cctv-hero-form-card h2 { 
+            text-align: center; 
+            margin-bottom: 25px; 
+            font-size: 24px; 
+            font-weight: 800; 
+            color: var(--huaf-text-light);
+        }
+        .cctv-hero-form-card .input-box { margin-bottom: 15px; }
+        .cctv-hero-form-card .input-box input, 
+        .cctv-hero-form-card .input-box textarea {
+            width: 100%; padding: 14px 18px; background: rgba(255,255,255,0.12);
+            border: 1.5px solid rgba(255,255,255,0.1); border-radius: 10px;
+            color: #fff; font-size: 15px; outline: none; transition: var(--transition-smooth);
+        }
+        .cctv-hero-form-card .input-box input::placeholder, 
+        .cctv-hero-form-card .input-box textarea::placeholder { color: rgba(255,255,255,0.8); opacity: 1; }
+        .cctv-hero-form-card .input-box input:focus, 
+        .cctv-hero-form-card .input-box textarea:focus { border-color: var(--primary-orange); background: rgba(255,255,255,0.18); }
+        .cctv-hero-form-card .submit-btn {
+            width: 100%; padding: 16px; background: var(--primary-orange);
+            border: none; border-radius: 10px; color: #fff; font-weight: 800;
+            text-transform: uppercase; letter-spacing: 1.2px; cursor: pointer; transition: var(--transition-smooth);
+        }
+        .cctv-hero-form-card .submit-btn:hover { background: #d48424; transform: translateY(-2px); box-shadow: 0 8px 15px rgba(236, 155, 55, 0.3); }
+
+        /* --- Common Section Styles (for new content sections) --- */
+        section { padding: 100px 0; }
+        .section-heading {
+            font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 800; text-align: center;
+            margin-bottom: 20px; line-height: 1.2; color: var(--deep-blue);
+        }
+        .section-subheading {
+            font-size: 1.15rem; color: #666; text-align: center;
+            max-width: 800px; margin: 0 auto 60px;
+        }
+        .text-accent { color: var(--primary-orange); }
+
+        /* --- Why Choose Our CCTV Services Section --- */
+        .why-choose-cctv-section {
+            background-color: var(--huaf-lavender-bg);
+            padding: 80px 0;
+            text-align: center;
+        }
+        .cc-features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 60px;
+            cursor: pointer;
+        }
+        .cc-feature-card {
+        background: var(--card-white); padding: 45px 25px; border-radius: 24.7px; text-align: center; transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);; position: relative; overflow: hidden; border: 0.85px solid var(--primary-orange); box-shadow: 0px 16.24px 15.39px 0px rgba(0, 0, 0, 0.10);
+        }
+        .cc-feature-card:hover { transform: translateY(-8px); box-shadow: 0 20px 40px rgba(0,0,0,0.15); }
+        .cc-feature-card i {
+        font-size: 40px;
+        color: var(--primary-orange);
+        background: rgba(130, 214, 94, 0.1);
+        padding: 15px;
+        border-radius: 50%;}
+        .cc-feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: var(--deep-blue);
+        }
+        .cc-feature-card p {
+            font-size: 0.95rem;
+            color: #555;
+            line-height: 1.6;
+        }
+        .cc-feature-card img {
+            width: 100px; 
+            height: 100px;
+            margin-bottom: 20px;
+            filter: drop-shadow(0 5px 10px rgba(0,0,0,0.1));
+            transition: filter 0.3s;
+        }
+        .cc-feature-card:hover img {
+            filter: drop-shadow(0 8px 15px rgba(0,0,0,0.2));
+        }
+
+        /* --- Our Installation Process Section --- */
+        .installation-process-section {
+            background-color: var(--deep-blue); /* Dark background */
+            padding: 100px 0;
+            color: var(--huaf-text-light);
+        }
+        .installation-process-section .section-heading,
+        .installation-process-section .section-subheading {
+            color: var(--huaf-text-light);
+        }
+        .installation-process-section .section-subheading {
+            color: rgba(255, 255, 255, 0.75);
+        }
+        .process-steps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 30px;
+            margin-top: 60px;
+            cursor: pointer;
+        }
+        .process-step-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 18px;
+            padding: 30px;
+            text-align: center;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transition: transform var(--transition-smooth), background 0.3s;
+            box-shadow: var(--shadow-card-dark);
+            position: relative;
+
+                    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); 
+        }
+        .process-step-card:hover {
+        transform: translateY(-8px); box-shadow: 0 20px 40px rgba(0,0,0,0.15); }
+        .step-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--primary-orange);
+            margin-bottom: 15px;
+            background: rgba(255,255,255,0.05);
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid var(--primary-orange);
+            box-shadow: 0 0 0 5px rgba(236,155,55,0.1);
+            transition: all 0.3s;
+        }
+        .process-step-card:hover .step-number { background: var(--primary-orange); color: var(--white); box-shadow: 0 0 0 8px rgba(236,155,55,0.2); }
+        .process-step-card h3 {
+            font-size: 1.4rem;
+            color: var(--huaf-text-light);
+            margin-bottom: 10px;
+        }
+        .process-step-card p {
+            font-size: 0.95rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+        /* Line between steps (desktop only) */
+        @media (min-width: 1025px) {
+            .process-steps-grid .process-step-card:not(:last-child)::after {
+                content: '';
+                position: absolute;
+                top: 50%;
+                right: -15px; /* Half of gap */
+                width: 30px; /* Width of line */
+                height: 2px;
+                background: rgba(255, 255, 255, 0.1);
+                transform: translateY(-50%);
+                z-index: 0;
+                display: block; 
+            }
+        }
+
+
+        /* --- FAQs Section (Accordion) --- */
+        .faq-section {
+            background-color: var(--huaf-lavender-bg);
+            padding: 100px 0;
+        }
+        .faq-accordion {
+            max-width: 900px;
+            margin: 60px auto 0;
+        }
+        .accordion-item {
+            background: var(--card-white);
+            border: 1px solid rgba(0,0,0,0.08);
+            border-radius: 12px;
+            margin-bottom: 15px;
+            box-shadow: var(--shadow-card-light);
+            overflow: hidden; /* For smooth collapse */
+            transition: all 0.3s ease;
+        }
+        .accordion-item.active {
+            border-color: var(--primary-orange);
+            box-shadow: 0 10px 20px rgba(236,155,55,0.1);
+        }
+        .accordion-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 25px 25px;
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--deep-blue);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: left; /* Ensure overall header aligns text left */
+        }
+        .accordion-header:hover {
+            color: var(--primary-orange);
+        }
+        .accordion-header .accordion-question-text { /* New class for the text part */
+            flex-grow: 1; /* Allows text to grow */
+            flex-shrink: 1; /* Allows text to shrink and wrap */
+            margin-right: 15px; /* Space between text and icon */
+            line-height: 1.3; /* Improve readability of wrapped text */
+        }
+        .accordion-header i {
+            flex-shrink: 0; /* Prevent icon from shrinking */
+            font-size: 1.2rem;
+            transition: transform 0.3s ease;
+        }
+        .accordion-item.active .accordion-header i {
+            transform: rotate(180deg);
+            color: var(--primary-orange);
+        }
+        .accordion-content {
+            padding: 0 25px; /* Adjust padding for better look, will be 0 when collapsed */
+            font-size: 1rem;
+            color: #555;
+            max-height: 0; /* Hidden by default */
+            overflow: hidden;
+            transition: max-height 0.4s ease-out, padding 0.4s ease-out;
+        }
+        .accordion-item.active .accordion-content {
+            max-height: 500px; /* Increased max-height for full content visibility */
+            padding: 0 25px 25px; /* Apply bottom padding when active */
+        }
+
+        /* --- Footer Section --- */
+        .main-footer {
+            background-color: var(--darker-blue);
+            padding: 80px 0 30px;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.95rem;
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr repeat(3, 1fr);
+            gap: 40px;
+            margin-bottom: 50px;
+            padding-bottom: 40px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .footer-about .logo img {
+            height: 50px;
+            margin-bottom: 20px;
+        }
+        .footer-about p { line-height: 1.7; }
+        .footer-col h3 {
+            font-size: 1.25rem;
+            color: var(--huaf-text-light);
+            margin-bottom: 25px;
+            font-weight: 700;
+        }
+        .footer-col ul { list-style: none; padding: 0; }
+        .footer-col ul li { margin-bottom: 12px; }
+        .footer-col ul li a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: color 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .footer-col ul li a:hover {
+            color: var(--primary-orange);
+            transform: translateX(5px);
+        }
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+        }
+        .social-links a {
+            color: var(--huaf-text-light);
+            font-size: 1.3rem;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+        .social-links a:hover {
+            background: var(--primary-orange);
+            transform: translateY(-3px) scale(1.1);
+        }
+        .footer-bottom {
+            text-align: center;
+            font-size: 0.85rem;
+        }
+        .footer-bottom p { margin: 0; }
+        .footer-bottom a {
+            color: var(--light-blue);
+            text-decoration: none;
+        }
+        .footer-bottom a:hover { text-decoration: underline; }
+
+        /* --- RESPONSIVE MEDIA QUERIES --- */
+        @media screen and (max-width: 1100px) { /* Header's main mobile breakpoint */
+            .nav-container { padding: 12px 24px; }
+            .header-cta, .btn-quote-nav { display: none !important; }
+            .nav-links {
+                position: fixed; top: 0; right: -100%; width: 85%; max-width: 380px; height: 100vh;
+                background: rgba(255, 255, 255, 0.98); backdrop-filter: blur(20px);
+                flex-direction: column; align-items: flex-start; justify-content: flex-start;
+                padding: 100px 30px 40px; gap: 18px;
+                box-shadow: -8px 0 32px rgba(0, 0, 0, 0.08);
+                transition: right 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+                z-index: 1050; overflow-y: auto;
+                border-left: 1px solid rgba(128, 188, 212, 0.3);
+            }
+            .nav-links.active { right: 0; }
+            .nav-links > li { width: 100%; border-bottom: 1px solid rgba(128, 188, 212, 0.2); }
+            .nav-links > li:last-child { border-bottom: none; }
+            .nav-links > li > a { 
+                padding: 14px 0; font-size: 17px; font-weight: 700; width: 100%; 
+                justify-content: space-between; color: var(--deep-blue);
+            }
+            .nav-links > li > a:hover { color: var(--primary-orange); }
+
+            .dropdown {
+                position: static; opacity: 1; visibility: visible; transform: none;
+                box-shadow: none; background: rgba(236, 155, 55, 0.04); 
+                padding: 8px 0 8px 20px; margin-top: 5px; width: 100%; min-width: auto;
+                border: none; display: none; 
+                border-left: 3px solid var(--primary-orange); border-radius: 0 12px 12px 0;
+                transition: none;
+            }
+            .has-dropdown.active .dropdown { display: block !important; }
+            .dropdown a { padding: 12px 12px; font-size: 14px; color: var(--deep-blue); }
+            .dropdown a .icon-box { background: rgba(128, 188, 212, 0.2); }
+            .mobile-toggle { display: flex; }
+            .logo img { height: 46px; }
+            .has-dropdown.active > a i { transform: rotate(180deg); }
+            .has-dropdown > a i { transition: transform 0.25s; }
+        }
+
+        @media (max-width: 1024px) {
+            .container { padding: 0 30px; }
+            section { padding: 80px 0; }
+            
+            /* CCTV Hero Section */
+            .cctv-hero-section { padding: 100px 0 60px; margin-top: 85px; }
+            .cctv-hero-grid { 
+                grid-template-columns: 1fr; 
+                text-align: center; 
+                gap: 40px; 
+            }
+            .cctv-hero-content h1 { font-size: 3rem; margin-bottom: 20px; }
+            .cctv-hero-content p { margin: 0 auto 30px; max-width: 600px; }
+            .cctv-hero-btns { justify-content: center; }
+            .cctv-hero-form-card { max-width: 500px; margin: 0 auto; padding: 30px; }
+
+            /* Why Choose CCTV */
+            .cc-features-grid { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+
+            /* Installation Process */
+            .process-steps-grid { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+            .process-steps-grid .process-step-card:not(:last-child)::after { display: none; } /* Hide lines between steps on mobile */
+
+            /* FAQs */
+            .faq-accordion { margin-top: 40px; }
+
+            /* Footer */
+            .footer-grid { grid-template-columns: 1fr 1fr; gap: 40px; }
+            .footer-col:nth-child(1) { grid-column: 1 / -1; }
+        }
+
+        @media (max-width: 768px) {
+            .container { padding: 0 20px; }
+            section { padding: 60px 0; }
+
+            /* CCTV Hero Section */
+            .cctv-hero-section { padding: 80px 0 40px; }
+            .cctv-hero-content h1 { font-size: 2.5rem; }
+            .cctv-hero-content p { font-size: 1rem; margin-bottom: 25px; }
+            .cctv-hero-btns { flex-direction: column; }
+            .btn-cctv-hero-main, .btn-cctv-hero-outline { width: 100%; padding: 15px 25px; }
+            .cctv-hero-form-card h2 { font-size: 22px; margin-bottom: 20px; }
+            .cctv-hero-form-card .input-box input, 
+            .cctv-hero-form-card .input-box textarea { padding: 12px 15px; font-size: 14px; }
+            .cctv-hero-form-card .submit-btn { padding: 14px; font-size: 1rem; }
+
+            /* Why Choose CCTV */
+            .cc-features-grid { grid-template-columns: 1fr; }
+            .cc-feature-card { padding: 30px; }
+
+            /* Installation Process */
+            .process-steps-grid { grid-template-columns: 1fr; }
+            .process-step-card { padding: 25px; }
+            .step-number { font-size: 2rem; width: 60px; height: 60px; }
+
+            /* Footer */
+            .main-footer { padding: 60px 0 20px; }
+            .footer-grid { grid-template-columns: 1fr; gap: 30px; margin-bottom: 30px; padding-bottom: 20px; }
+            .footer-col h3 { margin-bottom: 15px; font-size: 1.15rem; }
+            .footer-about .logo img { margin-bottom: 15px; }
+        }
+
+        @media (max-width: 550px) {
+            .nav-container { padding: 10px 18px; }
+            .logo img { height: 42px; }
+            .mobile-toggle { width: 40px; height: 40px; font-size: 24px; }
+            .nav-links { padding: 90px 20px 30px; width: 88%; }
+            .cctv-hero-content h1 { font-size: 2rem; }
+            .cctv-hero-content p { font-size: 0.9rem; }
+            .cc-feature-card i { font-size: 3rem; }
+            .cc-feature-card h3 { font-size: 1.3rem; }
+            .step-number { font-size: 1.8rem; width: 50px; height: 50px; }
+        }
+        
+        /* Desktop dropdown stays hover-based */
+        @media (min-width: 1101px) {
+            .has-dropdown .dropdown { display: block; opacity: 0; visibility: hidden; }
+            .has-dropdown:hover .dropdown { opacity: 1; visibility: visible; }
+            .has-dropdown.active .dropdown { opacity: 0; visibility: hidden; } 
+            .has-dropdown.active:hover .dropdown { opacity: 1; visibility: visible; }
+            .has-dropdown:hover > a i { transform: rotate(180deg); }
+            .has-dropdown > a i { transition: transform 0.25s; }
+        }
+    </style>
+</head>
+<body>
+
+<header class="site-header">
+    <div class="nav-container">
+        <div class="logo">
+           <a href="index.html"><img src="./assets/logo-2.png" alt="HUAF Logo" onerror="this.src='https://placehold.co/180x50?text=HUAF+SOLUTIONS'"></a>
+        </div>
+
+        <ul class="nav-links" id="navLinks">
+            <li><a href="index.html">Home</a></li>
+            
+            <li class="has-dropdown">
+                <!-- Changed href and added ARIA attributes -->
+                <a href="#services-menu" class="dropdown-toggle" role="button" aria-haspopup="true" aria-expanded="false">Services <i class="fas fa-chevron-down"></i></a>
+                <ul class="dropdown">
+                    <li><a href="CCTV Camera Installation.html"><span class="icon-box"><i class="fas fa-camera"></i></span> CCTV Installation</a></li>
+                    <li><a href="POS System Installation.html"><span class="icon-box"><i class="fas fa-desktop"></i></span> POS Installation</a></li>
+                    <li><a href="Alarm System Installation.html"><span class="icon-box"><i class="fas fa-bell"></i></span> Alarm Systems</a></li>
+                    <li><a href="Access Control Systems.html"><span class="icon-box"><i class="fas fa-key"></i></span> Access Control</a></li>
+                    <li><a href="Audio Systems Installation.html"><span class="icon-box"><i class="fas fa-volume-up"></i></span> Audio Systems</a></li>
+                    <li><a href="Video Doorbell Installation.html"><span class="icon-box"><i class="fas fa-door-closed"></i></span> Video Doorbell</a></li>
+                </ul>
+            </li>
+
+            <li class="has-dropdown">
+               <!-- Changed href and added ARIA attributes -->
+               <a href="#industries-menu" class="dropdown-toggle" role="button" aria-haspopup="true" aria-expanded="false">Industries <i class="fas fa-chevron-down"></i></a>
+                <ul class="dropdown">
+                    <li><a href="#"><span class="icon-box"><i class="fas fa-home"></i></span> Home Security</a></li>
+                    <li><a href="#"><span class="icon-box"><i class="fas fa-building"></i></span> Business Security</a></li>
+                    <li><a href="#"><span class="icon-box"><i class="fas fa-shopping-bag"></i></span> Retail Security</a></li>
+                    <li><a href="#"><span class="icon-box"><i class="fas fa-hospital-user"></i></span> Healthcare Security</a></li>
+                    <li><a href="#"><span class="icon-box"><i class="fas fa-university"></i></span> Education Security</a></li>
+                </ul>
+            </li>
+
+            <li class="has-dropdown">
+               <!-- Changed href and added ARIA attributes -->
+               <a href="#industries-menu" class="dropdown-toggle" role="button" aria-haspopup="true" aria-expanded="false">Service Areas <i class="fas fa-chevron-down"></i></a>
+                <ul class="dropdown">
+                    <li><a href="#"><span class="icon-box"><i class="fas fa-location-dot"></i></span> Toronto</a></li>
+                    <li><a href="#"><span class="icon-box"><i class="fas fa-location-dot"></i></span> Mississauga</a></li>
+                    <li><a href="#"><span class="icon-box"><i class="fas fa-location-dot"></i></span> Ontario</a></li>
+                    <li><a href="#"><span class="icon-box"><i class="fas fa-location-dot"></i></span> Quebec</a></li>
+                    <li><a href="#"><span class="icon-box"><i class="fas fa-location-dot"></i></span> British Columbia</a></li>
+                </ul>
+            </li>
+            
+            <li><a href="#">About</a></li>
+            <li><a href="#">Contact</a></li>
+        </ul>
+
+        <div class="nav-right">
+            <div class="header-cta">
+                <a href="#" class="btn-quote-nav"> Get a Quote</a>
+            </div>
+            <div class="mobile-toggle" id="menuBtn">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+        </div>
+    </div>
+    <!-- overlay for mobile close -->
+    <div class="menu-overlay" id="menuOverlay"></div>
+</header>
+
+    <main>
+        <!-- CCTV Page Hero Section -->
+        <section class="cctv-hero-section">
+            <div class="container cctv-hero-grid">
+                <div class="cctv-hero-content">
+                    <h1>Professional <span class="highlight">Alarm System</span> Installation</h1>
+                      <p>Protect your home and business with smart intrusion detection. Our systems provide 24/7 monitoring, instant mobile alerts, and complete peace of mind across Canada.</p>
+                    <div class="cctv-hero-btns">
+                        <a href="./contact.html" class="btn-cctv-hero-main">Get Free Quote</a>
+                        <a href="tel:+16475328555" class="btn-cctv-hero-outline">+1 647-532-8555</a>
+                    </div>
+                </div>
+                <div class="cctv-hero-form-card">
+                    <h2>Free Consultation</h2>
+                    <form action="#" method="POST">
+                        <div class="input-box">
+                            <input type="text" placeholder="Full Name" required>
+                        </div>
+                        <div class="input-box">
+                            <input type="email" placeholder="Email Address" required>
+                        </div>
+                         <div class="input-box">
+                            <input type="tel" placeholder="Phone Number" required> <!-- Added Phone Number field -->
+                        </div>
+                         <div class="input-box">
+                            <input type="text" placeholder="Your Requirement" required>
+                        </div>
+                        <button type="submit" class="submit-btn">Submit</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Why Choose Our CCTV Services? Section -->
+        <section class="why-choose-cctv-section">
+            <div class="container">
+                <h2 class="section-heading">Why Choose Our <span class="text-accent">Alarm Services?</span></h2>
+                <p class="section-subheading">Industry-leading technology designed to stop threats before they escalate.</p>
+                <div class="cc-features-grid">
+                    <div class="cc-feature-card">
+                        <i class="fas fa-shield-alt"></i>
+                        <h3>24/7 Monitoring</h3>
+                        <p>Our professional monitoring centers watch over your property every second of every day.</p>
+                    </div>
+                    <div class="cc-feature-card">
+                        <i class="fas fa-bell"></i>
+                        <h3>Instant Alerts</h3>
+                        <p>Receive real-time notifications on your phone the moment a sensor is triggered.</p>
+                    </div>
+                    <div class="cc-feature-card">
+                       <i class="fas fa-mobile-alt"></i>
+                        <h3>Smart Control</h3>
+                        <p>Arm or disarm your system from anywhere in the world using our secure mobile app.</p>
+                    </div>
+                    <div class="cc-feature-card">
+                        <i class="fas fa-dog"></i>
+                        <h3>Pet Immunity</h3>
+                        <p>Advanced motion sensors that can distinguish between human intruders and your pets.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Our Installation Process Section -->
+        <section class="installation-process-section">
+            <div class="container">
+                <h2 class="section-heading">Our <span class="text-accent">Installation Process</span></h2>
+                <p class="section-subheading">A streamlined approach from initial consultation to final setup and support.</p>
+                <div class="process-steps-grid">
+                    <div class="process-step-card">
+                        <div class="step-number">1</div>
+                        <h3>Security Audit</h3>
+                        <p>We analyze your property to find vulnerable entry points like windows and back doors.</p>
+                    </div>
+                    <div class="process-step-card">
+                        <div class="step-number">2</div>
+                        <h3>Custom Design</h3>
+                        <p>We select the best mix of glass-break, motion, and contact sensors for your specific layout.</p>
+                    </div>
+                    <div class="process-step-card">
+                        <div class="step-number">3</div>
+                        <h3>Clean Setup</h3>
+                        <p>Professional installation with hidden wiring or wireless components for a tidy finish.</p>
+                    </div>
+                    <div class="process-step-card">
+                        <div class="step-number">4</div>
+                        <h3>Testing</h3>
+                        <p>We test every sensor and train you on how to use the control panel and mobile application.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQs Section -->
+        <section class="faq-section">
+            <div class="container">
+                <h2 class="section-heading">Frequently Asked <span class="text-accent">Questions</span></h2>
+                <p class="section-subheading">Find answers to common questions about our Alarm system installation services.</p>
+                <div class="faq-accordion">
+                    <div class="accordion-item">
+                        <div class="accordion-header">
+                            <span class="accordion-question-text">Does the alarm work if the internet goes out?</span> <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="accordion-content">
+                        Yes. Most of our systems include cellular backup, which means the alarm will still communicate with the monitoring center even if your internet or phone lines are cut.
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <div class="accordion-header">
+                            <span class="accordion-question-text">Wired or Wireless: Which is better?</span> <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="accordion-content">
+                        Both have benefits. Wired is great for new constructions, while wireless is perfect for existing homes as it requires no drilling and is easy to expand.
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <div class="accordion-header">
+                            <span class="accordion-question-text">Can I lower my insurance premium with an alarm?</span> <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="accordion-content">
+                        Most insurance companies offer discounts of up to 20% on home insurance when you have a professionally installed and monitored alarm system.
+                        </div>
+                    </div>
+                     <div class="accordion-item">
+                        <div class="accordion-header">
+                            <span class="accordion-question-text">Will my pets set off the alarm?</span> <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="accordion-content">
+                           No. We use "Pet-Immune" motion detectors that ignore moving objects under a certain weight (usually up to 40-80 lbs), so your dog or cat can roam freely.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col footer-about">
+                    <a href="./index.html" class="logo">
+                        <img src="./assets/logo-2.png" alt="HUAF Solutions Logo" onerror="this.src='https://placehold.co/180x50?text=HUAF+SOLUTIONS'">
+                    </a>
+                    <p>Protecting what matters most with cutting-edge security and surveillance solutions across Canada.</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="./index.html">Home</a></li>
+                        <li><a href="./about.html">About Us</a></li>
+                        <li><a href="./services.html">Services</a></li>
+                        <li><a href="./index.html#features">Why Choose Us</a></li>
+                        <li><a href="./index.html#testimonials">Testimonials</a></li>
+                        <li><a href="./contact.html">Get a Quote</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h3>Our Services</h3>
+                    <ul>
+                        <li><a href="./cctv-installation.html"><i class="fas fa-camera"></i> CCTV Installation</a></li>
+                        <li><a href="./alarm-systems.html"><i class="fas fa-bell"></i> Alarm Systems</a></li>
+                        <li><a href="./access-control.html"><i class="fas fa-key"></i> Access Control</a></li>
+                        <li><a href="./pos-installation.html"><i class="fas fa-desktop"></i> POS Integration</a></li>
+                        <li><a href="./video-doorbell.html"><i class="fas fa-door-closed"></i> Video Doorbells</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h3>Contact Us</h3>
+                    <ul>
+                        <li><a href="https://maps.google.com/?q=Your+Business+Address" target="_blank" rel="noopener noreferrer"><i class="fas fa-map-marker-alt"></i> 123 Security Blvd, Toronto, ON</a></li>
+                        <li><a href="tel:+16475328555"><i class="fas fa-phone-alt"></i> +1 647-532-8555</a></li>
+                        <li><a href="mailto:info@huafsolutions.com"><i class="fas fa-envelope"></i> info@huafsolutions.com</a></li>
+                        <li><a><i class="fas fa-clock"></i> Mon-Fri: 9AM - 5PM</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Huaf Solutions. All rights reserved.<a href="#" target="_blank"></a></p>
+            </div>
+        </div>
+    </footer>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const menuBtn = document.getElementById('menuBtn');
+        const navLinks = document.getElementById('navLinks');
+        const menuOverlay = document.getElementById('menuOverlay');
+        const body = document.body;
+        const dropdownToggles = document.querySelectorAll('.has-dropdown > .dropdown-toggle');
+
+        // Function to toggle mobile menu (open/close)
+        function toggleMobileMenu() {
+            navLinks.classList.toggle('active');
+            menuOverlay.classList.toggle('active');
+            body.classList.toggle('menu-open'); // Prevents background scrolling
+            
+            // Close any open dropdowns and reset aria-expanded when the main menu closes
+            if (!navLinks.classList.contains('active')) {
+                dropdownToggles.forEach(toggle => {
+                    toggle.closest('.has-dropdown').classList.remove('active');
+                    toggle.setAttribute('aria-expanded', 'false'); // Reset aria-expanded
+                });
+            }
+            // Update the hamburger icon for accessibility, if needed (optional)
+            // menuBtn.setAttribute('aria-expanded', navLinks.classList.contains('active'));
+        }
+
+        // Event listener for hamburger menu button to open/close menu
+        menuBtn.addEventListener('click', toggleMobileMenu);
+
+        // Event listener for overlay to close menu
+        menuOverlay.addEventListener('click', toggleMobileMenu);
+
+        // Event listeners for dropdowns on mobile
+        dropdownToggles.forEach(toggle => {
+            toggle.addEventListener('click', function(event) {
+                // Only apply click toggle logic on mobile (based on CSS breakpoint)
+                if (window.innerWidth <= 1100) {
+                    event.preventDefault(); // Prevent default link behavior (e.g., jumping to #services-menu)
+                    const parentLi = this.closest('.has-dropdown');
+                    const isExpanded = parentLi.classList.contains('active'); // Check current state
+
+                    // Close other open dropdowns and set their aria-expanded to false
+                    dropdownToggles.forEach(otherToggle => {
+                        const otherParentLi = otherToggle.closest('.has-dropdown');
+                        if (otherParentLi !== parentLi && otherParentLi.classList.contains('active')) {
+                            otherParentLi.classList.remove('active');
+                            otherToggle.setAttribute('aria-expanded', 'false');
+                        }
+                    });
+                    
+                    // Toggle current dropdown and its aria-expanded state
+                    parentLi.classList.toggle('active');
+                    this.setAttribute('aria-expanded', !isExpanded); // Set to opposite of current state
+                }
+            });
+        });
+
+        // Reset menu and dropdowns if resizing from mobile to desktop
+        window.addEventListener('resize', function() {
+            if (window.innerWidth > 1100) {
+                // Ensure mobile-specific classes are removed on desktop
+                navLinks.classList.remove('active');
+                menuOverlay.classList.remove('active');
+                body.classList.remove('menu-open');
+                
+                // Ensure all dropdowns are closed and reset to hover behavior (and aria-expanded state)
+                dropdownToggles.forEach(toggle => {
+                    toggle.closest('.has-dropdown').classList.remove('active');
+                    toggle.setAttribute('aria-expanded', 'false'); // Reset aria-expanded
+                });
+            }
+        });
+    });
+</script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // FAQ Accordion JavaScript
+            const accordionHeaders = document.querySelectorAll('.accordion-header');
+            accordionHeaders.forEach(header => {
+                header.addEventListener('click', () => {
+                    const accordionItem = header.closest('.accordion-item');
+                    // Close other open accordion items
+                    document.querySelectorAll('.accordion-item.active').forEach(item => {
+                        if (item !== accordionItem) {
+                            item.classList.remove('active');
+                        }
+                    });
+                    // Toggle current item
+                    accordionItem.classList.toggle('active');
+                });
+            });
+        });
+    </script>
+</body>
+</html>

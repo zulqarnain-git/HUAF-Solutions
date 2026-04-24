@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Testimonial Section - Pure Component</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- SwiperJS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <style>
+        /* RESET - only for this component demo, won't affect your site */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f5f7fc 0%, #eef2f8 100%);
+            font-family: 'Inter', 'Plus Jakarta Sans', sans-serif;
+            padding: 60px 20px;
+        }
+
+        /* CONTAINER - matches your site's container style */
+        .testi-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 30px;
+        }
+
+        /* ========== TESTIMONIAL SECTION ONLY ========== */
+        /* This entire block can be copied directly into your site */
+        .testimonials-advanced {
+            position: relative;
+            padding: 80px 0 100px;
+            background: radial-gradient(circle at 10% 20%, rgba(27, 73, 110, 0.03), rgba(236, 155, 55, 0.02));
+            border-radius: 60px;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-header .badge {
+            display: inline-block;
+            background: rgba(236, 155, 55, 0.12);
+            color: #ec9b37;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            padding: 6px 18px;
+            border-radius: 40px;
+            margin-bottom: 20px;
+            backdrop-filter: blur(4px);
+        }
+
+        .section-header h2 {
+            font-size: 52px;
+            font-weight: 800;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: linear-gradient(135deg, #1b496e 0%, #0f2c40 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 12px;
+            letter-spacing: -0.02em;
+        }
+
+        .section-header h2 span {
+            background: linear-gradient(135deg, #ec9b37, #f5b85a);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .section-header .sub {
+            color: #5a6e7c;
+            font-size: 18px;
+            font-weight: 500;
+            max-width: 550px;
+            margin: 0 auto;
+        }
+
+        .section-header .glow-line {
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, #ec9b37, #f8c27a);
+            margin: 24px auto 0;
+            border-radius: 4px;
+        }
+
+        .testi-swiper {
+            padding: 20px 10px 50px !important;
+        }
+
+        .testi-card-advanced {
+            background: rgba(255, 255, 255, 0.96);
+            border-radius: 36px;
+            padding: 38px 32px;
+            box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.12), 0 0 0 1px rgba(236, 155, 55, 0.08);
+            transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            border: 1px solid rgba(236, 155, 55, 0.2);
+        }
+
+        .testi-card-advanced:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 35px 55px -15px rgba(27, 73, 110, 0.2), 0 0 0 1px #ec9b37;
+            border-color: #ec9b37;
+        }
+
+        .quote-icon {
+            position: absolute;
+            top: 30px;
+            right: 32px;
+            font-size: 58px;
+            color: rgba(236, 155, 55, 0.12);
+            font-family: serif;
+            line-height: 1;
+            pointer-events: none;
+        }
+
+        .stars-rating {
+            margin-bottom: 24px;
+            display: flex;
+            gap: 6px;
+        }
+        .stars-rating i {
+            font-size: 20px;
+            color: #ffb742;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.05));
+        }
+        .stars-rating i.fa-star-half-alt {
+            color: #ffb742;
+        }
+
+        .testi-text {
+            font-size: 16.5px;
+            line-height: 1.65;
+            color: #1e2f3e;
+            font-weight: 500;
+            margin-bottom: 28px;
+            flex: 1;
+            letter-spacing: -0.2px;
+        }
+
+        .author-wrap {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-top: 8px;
+            border-top: 1px solid rgba(236, 155, 55, 0.2);
+            padding-top: 22px;
+        }
+
+        .avatar {
+            width: 52px;
+            height: 52px;
+            background: linear-gradient(145deg, #1b496e, #0e3a55);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 20px;
+            box-shadow: 0 8px 14px rgba(27, 73, 110, 0.2);
+        }
+
+        .author-info h4 {
+            font-weight: 800;
+            font-size: 18px;
+            color: #1b496e;
+            letter-spacing: -0.3px;
+            margin-bottom: 4px;
+        }
+
+        .author-info .title-tag {
+            font-size: 12px;
+            font-weight: 600;
+            color: #ec9b37;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .testi-swiper .swiper-pagination-bullet {
+            background: #cbd5e1;
+            opacity: 0.6;
+            width: 8px;
+            height: 8px;
+            transition: all 0.2s;
+        }
+        .testi-swiper .swiper-pagination-bullet-active {
+            background: #ec9b37;
+            width: 28px;
+            border-radius: 8px;
+            opacity: 1;
+        }
+
+        .swiper-nav-custom {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            margin-top: 30px;
+        }
+        .swiper-btn {
+            width: 48px;
+            height: 48px;
+            background: white;
+            border-radius: 60px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+            transition: all 0.2s;
+            border: 1px solid rgba(236, 155, 55, 0.3);
+            color: #1b496e;
+        }
+        .swiper-btn:hover {
+            background: #ec9b37;
+            color: white;
+            transform: scale(1.05);
+            border-color: #ec9b37;
+        }
+
+        @media (max-width: 992px) {
+            .section-header h2 { font-size: 42px; }
+            .testimonials-advanced { padding: 60px 0; }
+        }
+        @media (max-width: 768px) {
+            .testi-container { padding: 0 20px; }
+            .section-header h2 { font-size: 32px; }
+            .testi-card-advanced { padding: 28px 24px; }
+            .quote-icon { font-size: 44px; top: 22px; right: 24px; }
+        }
+        @media (max-width: 480px) {
+            .author-wrap { gap: 12px; }
+            .avatar { width: 44px; height: 44px; font-size: 16px; }
+            .author-info h4 { font-size: 16px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ============================================= -->
+<!-- STANDALONE TESTIMONIAL SECTION                -->
+<!-- Copy everything inside this div as-is         -->
+<!-- It will NOT conflict with your existing styles -->
+<!-- ============================================= -->
+<div class="testi-container">
+    <div class="testimonials-advanced">
+        <div class="section-header">
+            <div class="badge"><i class="fas fa-star-of-life" style="margin-right: 6px;"></i> Success Stories</div>
+            <h2>What <span>Toronto Clients</span> Are Saying</h2>
+            <div class="sub">Real experiences from professionals who achieved their goals</div>
+            <div class="glow-line"></div>
+        </div>
+
+        <div class="swiper testi-swiper">
+            <div class="swiper-wrapper">
+                <!-- Slide 1 -->
+                <div class="swiper-slide">
+                    <div class="testi-card-advanced">
+                        <div class="quote-icon">“</div>
+                        <div class="stars-rating">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <p class="testi-text">“24/7 monitoring gives us peace of mind. HUAF's customer support is outstanding. They truly care about their clients.”</p>
+                        <div class="author-wrap">
+                            <div class="avatar">A</div>
+                            <div class="author-info">
+                                <h4>EMREE Candidate</h4>
+                                <div class="title-tag"><i class="fas fa-graduation-cap"></i> First Attempt</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Slide 2 -->
+                <div class="swiper-slide">
+                    <div class="testi-card-advanced">
+                        <div class="quote-icon">“</div>
+                        <div class="stars-rating">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <p class="testi-text">“The team at HUAF responded within hours for an access control upgrade. Best security partner in downtown Toronto.”</p>
+                        <div class="author-wrap">
+                            <div class="avatar">S</div>
+                            <div class="author-info">
+                                <h4>Sarah K.</h4>
+                                <div class="title-tag"><i class="fas fa-chart-line"></i> Financial District</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Slide 3 -->
+                <div class="swiper-slide">
+                    <div class="testi-card-advanced">
+                        <div class="quote-icon">“</div>
+                        <div class="stars-rating">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <p class="testi-text">“Our Scarborough retail store feels safer with smart alarms and 4K cameras. Highly recommend HUAF for any business!”</p>
+                        <div class="author-wrap">
+                            <div class="avatar">P</div>
+                            <div class="author-info">
+                                <h4>Priority Electronics</h4>
+                                <div class="title-tag"><i class="fas fa-heartbeat"></i> Retail Security</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Slide 4 -->
+                <div class="swiper-slide">
+                    <div class="testi-card-advanced">
+                        <div class="quote-icon">“</div>
+                        <div class="stars-rating">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                        </div>
+                        <p class="testi-text">“HUAF installed a full CCTV + alarm system at our Vaughan warehouse. Professional, fast and reliable monitoring 24/7.”</p>
+                        <div class="author-wrap">
+                            <div class="avatar">M</div>
+                            <div class="author-info">
+                                <h4>Michael R.</h4>
+                                <div class="title-tag"><i class="fas fa-stethoscope"></i> Warehouse Owner</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Slide 5 -->
+                <div class="swiper-slide">
+                    <div class="testi-card-advanced">
+                        <div class="quote-icon">“</div>
+                        <div class="stars-rating">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <p class="testi-text">“Excellent service from start to finish. The team is knowledgeable and the smart integrations work flawlessly.”</p>
+                        <div class="author-wrap">
+                            <div class="avatar">J</div>
+                            <div class="author-info">
+                                <h4>James T.</h4>
+                                <div class="title-tag"><i class="fas fa-chart-simple"></i> Homeowner</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="swiper-pagination"></div>
+        </div>
+
+        <div class="swiper-nav-custom">
+            <div class="swiper-btn swiper-btn-prev"><i class="fas fa-arrow-left"></i></div>
+            <div class="swiper-btn swiper-btn-next"><i class="fas fa-arrow-right"></i></div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script>
+    // Initialize Swiper - this won't conflict with other swipers on your page
+    document.addEventListener('DOMContentLoaded', function() {
+        const testimonialSwiper = new Swiper('.testi-swiper', {
+            slidesPerView: 1,
+            spaceBetween: 30,
+            loop: true,
+            grabCursor: true,
+            autoplay: {
+                delay: 4000,
+                disableOnInteraction: false,
+                pauseOnMouseEnter: true,
+            },
+            pagination: {
+                el: '.swiper-pagination',
+                clickable: true,
+                dynamicBullets: true,
+            },
+            navigation: {
+                nextEl: '.swiper-btn-next',
+                prevEl: '.swiper-btn-prev',
+            },
+            breakpoints: {
+                640: { slidesPerView: 1, spaceBetween: 20 },
+                768: { slidesPerView: 2, spaceBetween: 25 },
+                1024: { slidesPerView: 3, spaceBetween: 30 },
+            }
+        });
+    });
+</script>
+
+</body>
+</html>

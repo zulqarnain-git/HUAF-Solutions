@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>HUAF Solutions | Residential Home Security Systems</title>
+    <meta name="description" content="Professional home security systems for residential properties. 24/7 monitoring, smart CCTV, alarm systems, video doorbells. Protect your family and home.">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Leaflet CSS for Map -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    
+    <style>
+        :root {
+            --primary-orange: #ec9b37;
+            --deep-blue: #012e48;
+            --light-blue: #80bcd4;
+            --darker-blue: #001a2b;
+            --white: #ffffff;
+            --card-white: #ffffff;
+            --nav-text: #1b496e;
+            --huaf-lavender-bg: #eceff9;
+            --huaf-text-dark: #333;
+            --huaf-text-light: #FFFFFF;
+            --shadow-sm: 0 8px 24px rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 20px 35px -12px rgba(0, 0, 0, 0.1);
+            --shadow-btn: 0 8px 18px rgba(236, 155, 55, 0.25);
+            --shadow-card-dark: 0 30px 60px rgba(0,0,0,0.3);
+            --transition-ease: all 0.35s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            --transition-smooth: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
+        html { scroll-behavior: smooth; }
+        body { 
+            background-color: var(--huaf-lavender-bg);
+            color: var(--huaf-text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        h1, h2, h3 { font-weight: 800; }
+        a { text-decoration: none; color: inherit; transition: var(--transition-smooth); }
+        ul { list-style: none; }
+        .container { max-width: 1300px; margin: 0 auto; padding: 0 40px; }
+        body.menu-open { overflow: hidden; }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: rgba(0, 0, 0, 0.05); border-radius: 10px; }
+        ::-webkit-scrollbar-thumb { background: var(--primary-orange); border-radius: 10px; }
+
+        /* Header */
+        .site-header {
+            position: fixed; top: 0; left: 0; width: 100%; z-index: 1000;
+            background: rgba(255, 255, 255, 0.96); 
+            backdrop-filter: blur(8px);
+            box-shadow: var(--shadow-sm);
+            border-bottom: 1px solid rgba(128, 188, 212, 0.2);
+            transition: var(--transition-ease);
+        }
+        .nav-container { 
+            max-width: 1440px; margin: 0 auto; padding: 10px 32px;
+            display: flex; justify-content: space-between; align-items: center; gap: 20px;
+            height: 85px; 
+        }
+        .logo { flex-shrink: 0; }
+        .logo img { height: 52px; width: auto; display: block; transition: transform 0.25s ease; }
+        .logo img:hover { transform: scale(1.02); }
+
+        .nav-links { display: flex; gap: 28px; list-style: none; align-items: center; margin: 0; padding: 0; }
+        .nav-links > li { position: relative; }
+        .nav-links > li > a {
+            color: var(--nav-text); font-weight: 700; font-size: 15px; letter-spacing: -0.2px;
+            text-decoration: none; display: flex; align-items: center; gap: 6px;
+            padding: 10px 0; transition: var(--transition-ease); white-space: nowrap;
+        }
+        .nav-links > li > a:hover { color: var(--primary-orange); }
+        .nav-links li a i { font-size: 11px; transition: transform 0.25s; }
+        .has-dropdown:hover > a i { transform: rotate(180deg); }
+
+        .dropdown {
+            position: absolute; top: 100%; left: 0; background: var(--card-white);
+            min-width: 280px; border-radius: 20px; padding: 12px 8px;
+            box-shadow: var(--shadow-md); border: 1px solid rgba(128, 188, 212, 0.25);
+            opacity: 0; visibility: hidden; transform: translateY(12px);
+            transition: var(--transition-ease); backdrop-filter: blur(2px); z-index: 1050;
+        }
+        .has-dropdown:hover .dropdown { opacity: 1; visibility: visible; transform: translateY(0); }
+
+        .dropdown li { list-style: none; margin-bottom: 5px; }
+        .dropdown a {
+            display: flex; align-items: center; gap: 14px; padding: 10px 14px;
+            text-decoration: none; color: var(--deep-blue); font-size: 14px; font-weight: 600;
+            border-radius: 14px; transition: all 0.2s;
+        }
+        .dropdown a .icon-box {
+            width: 34px; height: 34px; background: rgba(128, 188, 212, 0.12);
+            color: var(--deep-blue); display: flex; align-items: center; justify-content: center;
+            border-radius: 12px; font-size: 15px;
+        }
+        .dropdown a:hover {
+            background: linear-gradient(95deg, rgba(236, 155, 55, 0.08), rgba(128, 188, 212, 0.08));
+            color: var(--primary-orange);
+        }
+        .dropdown a:hover .icon-box { background: var(--primary-orange); color: white; }
+
+        .nav-right { display: flex; align-items: center; gap: 18px; }
+        .btn-quote-nav {
+            background: var(--primary-orange); color: white; padding: 10px 26px; border-radius: 40px;
+            font-weight: 800; font-size: 14px; text-decoration: none;
+            box-shadow: var(--shadow-btn); transition: var(--transition-smooth);
+        }
+        .btn-quote-nav:hover { background: #d48424; transform: translateY(-2px); }
+
+        .mobile-toggle { 
+            display: none; font-size: 28px; color: var(--deep-blue); cursor: pointer;
+            width: 44px; height: 44px; align-items: center; justify-content: center;
+        }
+        .menu-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.3); backdrop-filter: blur(4px); z-index: 1040;
+            opacity: 0; visibility: hidden; transition: 0.3s;
+        }
+        .menu-overlay.active { opacity: 1; visibility: visible; }
+
+        /* Industry Hero Section - Residential */
+        .industry-hero {
+            background-size: cover !important;
+            background-position: center !important;
+            padding-top: 150px;
+            padding-bottom: 150px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            width: 100%;
+            margin-top: 85px;
+            position: relative;
+        }
+        .industry-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.55);
+            z-index: 1;
+        }
+        .industry-hero h1 {
+            font-size: 70px;
+            text-transform: uppercase;
+            color: #fff;
+            letter-spacing: 3px;
+            font-weight: 800;
+            position: relative;
+            z-index: 2;
+            text-shadow: 0 5px 20px rgba(0,0,0,0.4);
+        }
+        .hero-tagline {
+            position: relative;
+            z-index: 2;
+            margin-top: 20px;
+            font-size: 1.3rem;
+            color: rgba(255,255,255,0.95);
+            font-weight: 500;
+        }
+        .hero-buttons {
+            position: relative;
+            z-index: 2;
+            margin-top: 35px;
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .btn-primary {
+            background: var(--primary-orange);
+            color: white;
+            padding: 14px 36px;
+            border-radius: 50px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: 0.3s;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+            display: inline-block;
+        }
+        .btn-primary:hover { background: #d48424; transform: translateY(-3px); }
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary-orange);
+            color: white;
+            padding: 12px 32px;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+        }
+        .btn-outline:hover { background: var(--primary-orange); color: #012e48; }
+
+        @media (max-width: 768px) {
+            .industry-hero h1 { font-size: 40px; letter-spacing: 2px; }
+            .industry-hero { padding-top: 120px; padding-bottom: 100px; }
+            .hero-tagline { font-size: 1rem; }
+        }
+
+        /* Stats Section */
+        .stats-section {
+            background: white;
+            transform: translateY(-40px);
+            border-radius: 40px;
+            box-shadow: 0 25px 45px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 10;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            padding: 45px 30px;
+            text-align: center;
+        }
+        .stat-item h3 { font-size: 2.3rem; font-weight: 800; color: var(--primary-orange); }
+        .stat-item p { font-weight: 600; color: #1e3a5f; }
+
+        /* Section Common */
+        section { padding: 80px 0; }
+        .section-heading {
+            font-size: clamp(2rem, 4vw, 2.8rem);
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 20px;
+            color: var(--deep-blue);
+        }
+        .section-subheading {
+            font-size: 1.1rem;
+            text-align: center;
+            color: #4a5b6e;
+            max-width: 750px;
+            margin: 0 auto 55px;
+        }
+        .text-accent { color: var(--primary-orange); }
+
+        /* Features Grid */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 35px;
+        }
+        .feature-card {
+            background: white;
+            border-radius: 28px;
+            padding: 35px 25px;
+            transition: 0.35s;
+            box-shadow: 0 12px 28px rgba(0,0,0,0.05);
+            text-align: center;
+        }
+        .feature-card:hover { transform: translateY(-8px); box-shadow: 0 20px 35px rgba(0,0,0,0.1); }
+        .feature-icon {
+            width: 75px;
+            height: 75px;
+            background: rgba(236,155,55,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            font-size: 34px;
+            color: var(--primary-orange);
+        }
+        .feature-card h3 { font-size: 1.4rem; margin-bottom: 12px; }
+        .feature-card p { color: #666; }
+
+        /* Process Steps */
+        .process-steps {
+            background: var(--deep-blue);
+            color: white;
+        }
+        .process-steps .section-heading { color: white; }
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        .step-card {
+            background: rgba(255,255,255,0.05);
+            border-radius: 24px;
+            padding: 30px;
+            text-align: center;
+            transition: 0.3s;
+        }
+        .step-card:hover { transform: translateY(-5px); background: rgba(255,255,255,0.1); }
+        .step-number {
+            width: 60px;
+            height: 60px;
+            background: var(--primary-orange);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            font-weight: 800;
+            margin: 0 auto 20px;
+        }
+        .step-card h3 { font-size: 1.3rem; margin-bottom: 10px; }
+        .step-card p { color: rgba(255,255,255,0.7); }
+
+        /* Map + Contact Form */
+        .map-contact-section {
+            background: #ffffff;
+            padding: 60px 0;
+        }
+        .split-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: stretch;
+        }
+        .map-card {
+            background: #f1f5f9;
+            border-radius: 32px;
+            overflow: hidden;
+            box-shadow: 0 20px 35px -8px rgba(0,0,0,0.12);
+            height: 100%;
+        }
+        .map-header {
+            background: var(--deep-blue);
+            padding: 18px 25px;
+            color: white;
+        }
+        .map-header h3 { font-size: 1.3rem; display: flex; align-items: center; gap: 10px; }
+        #residentialMap { height: 400px; width: 100%; }
+        .map-legend {
+            padding: 12px 20px;
+            background: white;
+            border-top: 1px solid #e2e8f0;
+            display: flex;
+            gap: 20px;
+            font-size: 0.85rem;
+        }
+        .legend-item { display: flex; align-items: center; gap: 8px; }
+        .pin-dot { width: 12px; height: 12px; border-radius: 50%; background: var(--primary-orange); }
+
+        .contact-form-card {
+            background: white;
+            border-radius: 32px;
+            box-shadow: 0 20px 35px -8px rgba(0,0,0,0.12);
+            padding: 35px;
+            height: 100%;
+        }
+        .contact-form-card h3 { font-size: 1.8rem; margin-bottom: 10px; color: var(--deep-blue); }
+        .contact-form-card h3 span { color: var(--primary-orange); }
+        .contact-form-card p { color: #666; margin-bottom: 25px; }
+        .form-group { margin-bottom: 18px; }
+        .contact-form-card input, .contact-form-card select, .contact-form-card textarea {
+            width: 100%;
+            padding: 14px 18px;
+            border: 1px solid #e0e0e0;
+            border-radius: 50px;
+            font-size: 14px;
+            background: #f9f9f9;
+        }
+        .contact-form-card textarea { border-radius: 20px; resize: vertical; }
+        .btn-submit {
+            background: var(--primary-orange);
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 50px;
+            color: white;
+            font-weight: 700;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        .btn-submit:hover { background: #d48424; }
+
+        /* Testimonials */
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        .testimonial-card {
+            background: white;
+            border-radius: 24px;
+            padding: 30px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.05);
+        }
+        .testimonial-card i { color: var(--primary-orange); font-size: 28px; margin-bottom: 15px; display: block; }
+        .testimonial-card h4 { margin-top: 15px; color: var(--deep-blue); }
+
+        /* CTA Banner */
+        .cta-banner {
+            background: linear-gradient(135deg, var(--deep-blue), var(--darker-blue));
+            color: white;
+            text-align: center;
+            padding: 60px 20px;
+            border-radius: 40px;
+            margin: 40px 0;
+        }
+        .cta-banner h2 { font-size: 2rem; margin-bottom: 15px; }
+        .cta-banner .btn-primary { background: var(--primary-orange); display: inline-block; margin-top: 20px; }
+
+        /* Footer */
+        .main-footer {
+            background-color: var(--darker-blue);
+            padding: 80px 0 30px;
+            color: rgba(255, 255, 255, 0.7);
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr repeat(3, 1fr);
+            gap: 40px;
+            margin-bottom: 50px;
+            padding-bottom: 40px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .footer-col h3 { font-size: 1.25rem; color: white; margin-bottom: 25px; }
+        .footer-col ul li { margin-bottom: 12px; }
+        .footer-col ul li a { color: rgba(255,255,255,0.7); transition: 0.3s; display: flex; align-items: center; gap: 10px; }
+        .footer-col ul li a:hover { color: var(--primary-orange); transform: translateX(5px); }
+        .social-links { display: flex; gap: 15px; margin-top: 25px; }
+        .social-links a {
+            width: 40px; height: 40px; border-radius: 50%;
+            background: rgba(255,255,255,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.3s;
+        }
+        .social-links a:hover { background: var(--primary-orange); transform: translateY(-3px); }
+        .footer-bottom { text-align: center; font-size: 0.85rem; }
+
+        @media (max-width: 1024px) {
+            .nav-container { padding: 12px 24px; }
+            .btn-quote-nav { display: none !important; }
+            .nav-links {
+                position: fixed; top: 0; right: -100%; width: 85%; max-width: 380px; height: 100vh;
+                background: rgba(255,255,255,0.98);
+                flex-direction: column; align-items: flex-start;
+                padding: 100px 30px 40px;
+                transition: right 0.4s;
+                z-index: 1050;
+            }
+            .nav-links.active { right: 0; }
+            .mobile-toggle { display: flex; }
+            .dropdown {
+                position: static; opacity: 1; visibility: visible; transform: none;
+                display: none; padding-left: 20px;
+                box-shadow: none;
+            }
+            .has-dropdown.active .dropdown { display: block; }
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+            .split-layout { grid-template-columns: 1fr; gap: 30px; }
+        }
+        @media (max-width: 768px) {
+            .container { padding: 0 20px; }
+            .stats-grid { grid-template-columns: 1fr 1fr; gap: 15px; padding: 30px 20px; }
+            .footer-grid { grid-template-columns: 1fr; }
+            #residentialMap { height: 300px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Header -->
+<header class="site-header">
+    <div class="nav-container">
+        <div class="logo"><a href="index.html"><img src="./assets/logo-2.png" alt="HUAF Logo" onerror="this.src='https://placehold.co/180x50?text=HUAF+SOLUTIONS'"></a></div>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="index.html">Home</a></li>
+            <li class="has-dropdown">
+                <a href="#" class="dropdown-toggle">Services <i class="fas fa-chevron-down"></i></a>
+                <ul class="dropdown">
+                    <li><a href="#"><span class="icon-box"><i class="fas fa-camera"></i></span> CCTV Installation</a></li>
+                    <li><a href="#"><span class="icon-box"><i class="fas fa-bell"></i></span> Alarm Systems</a></li>
+                    <li><a href="#"><span class="icon-box"><i class="fas fa-key"></i></span> Access Control</a></li>
+                    <li><a href="#"><span class="icon-box"><i class="fas fa-door-closed"></i></span> Video Doorbell</a></li>
+                </ul>
+            </li>
+            <li class="has-dropdown">
+                <a href="#" class="dropdown-toggle">Industries <i class="fas fa-chevron-down"></i></a>
+                <ul class="dropdown">
+                    <li><a href="#"><span class="icon-box"><i class="fas fa-home"></i></span> Residential</a></li>
+                    <li><a href="#"><span class="icon-box"><i class="fas fa-building"></i></span> Business/Commercial</a></li>
+                    <li><a href="#"><span class="icon-box"><i class="fas fa-graduation-cap"></i></span> Education</a></li>
+                    <li><a href="#"><span class="icon-box"><i class="fas fa-utensils"></i></span> Restaurant</a></li>
+                    <li><a href="#"><span class="icon-box"><i class="fas fa-hospital"></i></span> Healthcare</a></li>
+                    <li><a href="#"><span class="icon-box"><i class="fas fa-tag"></i></span> Retail</a></li>
+                </ul>
+            </li>
+            <li class="has-dropdown">
+                <a href="#" class="dropdown-toggle">Service Areas <i class="fas fa-chevron-down"></i></a>
+                <ul class="dropdown">
+                    <li><a href="#"><span class="icon-box"><i class="fas fa-location-dot"></i></span> Toronto</a></li>
+                    <li><a href="#"><span class="icon-box"><i class="fas fa-location-dot"></i></span> Mississauga</a></li>
+                    <li><a href="#"><span class="icon-box"><i class="fas fa-location-dot"></i></span> Ontario</a></li>
+                    <li><a href="#"><span class="icon-box"><i class="fas fa-location-dot"></i></span> Quebec</a></li>
+                    <li><a href="#"><span class="icon-box"><i class="fas fa-location-dot"></i></span> British Columbia</a></li>
+                </ul>
+            </li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact us.html">Contact</a></li>    
+            <li><a href="./blogs.html">Blogs</a></li>
+        </ul>
+        <div class="nav-right">
+            <a href="#" class="btn-quote-nav">Get a Quote</a>
+            <div class="mobile-toggle" id="menuBtn"><i class="fa-solid fa-bars"></i></div>
+        </div>
+    </div>
+    <div class="menu-overlay" id="menuOverlay"></div>
+</header>
+
+<main>
+    <!-- Residential Hero Section -->
+    <div class="industry-hero" style="background: url('https://images.unsplash.com/photo-1564013799919-ab600027ffc6?q=80&w=2070&auto=format') no-repeat center center; background-size: cover;">
+        <div>
+            <h1>Residential Security</h1>
+            <div class="hero-tagline">Protect Your Home & Family • 24/7 Smart Security Solutions</div>
+            <div class="hero-buttons">
+                <a href="#" class="btn-primary">Free Home Assessment</a>
+                <a href="tel:+16475328555" class="btn-outline"><i class="fas fa-phone-alt"></i> Call Now</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="container">
+        <div class="stats-section">
+            <div class="stats-grid">
+                <div class="stat-item"><h3>10,000+</h3><p>Homes Protected</p></div>
+                <div class="stat-item"><h3>99%</h3><p>Customer Satisfaction</p></div>
+                <div class="stat-item"><h3>24/7</h3><p>Monitoring</p></div>
+                <div class="stat-item"><h3>15+</h3><p>Years Experience</p></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Features Section -->
+    <section>
+        <div class="container">
+            <h2 class="section-heading">Complete <span class="text-accent">Home Security</span> Solutions</h2>
+            <p class="section-subheading">Everything you need to keep your family and property safe — smart, reliable, and affordable.</p>
+            <div class="features-grid">
+                <div class="feature-card"><div class="feature-icon"><i class="fas fa-video"></i></div><h3>Smart CCTV Cameras</h3><p>HD cameras with night vision, motion detection, and remote viewing from your phone.</p></div>
+                <div class="feature-card"><div class="feature-icon"><i class="fas fa-bell"></i></div><h3>Wireless Alarm Systems</h3><p>Instant alerts, cellular backup, and pet-immune motion sensors.</p></div>
+                <div class="feature-card"><div class="feature-icon"><i class="fas fa-door-closed"></i></div><h3>Video Doorbells</h3><p>See and speak to visitors from anywhere. Package detection included.</p></div>
+                <div class="feature-card"><div class="feature-icon"><i class="fas fa-mobile-alt"></i></div><h3>Smart Home Integration</h3><p>Control lights, locks, and alarms with Alexa, Google Home, or Apple HomeKit.</p></div>
+                <div class="feature-card"><div class="feature-icon"><i class="fas fa-fire-extinguisher"></i></div><h3>Smoke & CO Detection</h3><p>Early warning for fire and carbon monoxide — connected to your security system.</p></div>
+                <div class="feature-card"><div class="feature-icon"><i class="fas fa-shield-alt"></i></div><h3>24/7 Professional Monitoring</h3><p>UL-certified monitoring centers respond to alerts instantly, day or night.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Installation Process -->
+    <section class="process-steps">
+        <div class="container">
+            <h2 class="section-heading">Simple <span class="text-accent">Installation Process</span></h2>
+            <p class="section-subheading" style="color:rgba(255,255,255,0.8);">From consultation to full protection — we make it easy for homeowners.</p>
+            <div class="steps-grid">
+                <div class="step-card"><div class="step-number">1</div><h3>Free Consultation</h3><p>We assess your home's security needs and recommend the best solutions.</p></div>
+                <div class="step-card"><div class="step-number">2</div><h3>Custom Design</h3><p>We create a tailored security plan for your specific home layout.</p></div>
+                <div class="step-card"><div class="step-number">3</div><h3>Professional Installation</h3><p>Clean, non-intrusive installation with minimal disruption to your home.</p></div>
+                <div class="step-card"><div class="step-number">4</div><h3>Training & Support</h3><p>We teach you how to use your system and provide 24/7 customer support.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Map + Contact Form -->
+    <section class="map-contact-section">
+        <div class="container">
+            <div class="split-layout">
+                <div class="map-card">
+                    <div class="map-header">
+                        <h3><i class="fas fa-map-marked-alt" style="color:#ec9b37;"></i> We Serve Homes Across Canada</h3>
+                        <p>Click markers to see our service coverage for residential properties</p>
+                    </div>
+                    <div id="residentialMap"></div>
+                    <div class="map-legend">
+                        <div class="legend-item"><div class="pin-dot"></div><span>HUAF Home Security Hubs</span></div>
+                        <div class="legend-item"><i class="fas fa-home"></i><span>Residential Service Areas</span></div>
+                    </div>
+                </div>
+                <div class="contact-form-card">
+                    <h3>Get a <span>Free Quote</span> for Your Home</h3>
+                    <p>Fill out the form below and our home security expert will contact you within 24 hours.</p>
+                    <form>
+                        <div class="form-group"><input type="text" placeholder="Full Name" required></div>
+                        <div class="form-group"><input type="email" placeholder="Email Address" required></div>
+                        <div class="form-group"><input type="tel" placeholder="Phone Number" required></div>
+                        <div class="form-group"><input type="text" placeholder="City / Province" required></div>
+                        <div class="form-group"><textarea rows="3" placeholder="Tell us about your home security needs..."></textarea></div>
+                        <button type="submit" class="btn-submit"><i class="fas fa-shield-alt"></i> Get Free Home Security Quote →</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section>
+        <div class="container">
+            <h2 class="section-heading">What <span class="text-accent">Homeowners</span> Say About Us</h2>
+            <div class="testimonial-grid">
+                <div class="testimonial-card"><i class="fas fa-quote-left"></i><p>“HUAF installed cameras and an alarm system in our home. The team was professional, clean, and explained everything perfectly. We feel so much safer now!”</p><h4>— Sarah & Michael, Toronto</h4></div>
+                <div class="testimonial-card"><i class="fas fa-quote-left"></i><p>“The video doorbell and smart sensors have given us peace of mind while we're away. Highly recommend HUAF for any home security needs.”</p><h4>— David Chen, Vancouver</h4></div>
+                <div class="testimonial-card"><i class="fas fa-quote-left"></i><p>“Great customer service and fast installation. The mobile app is super easy to use. Best investment we made for our family's safety.”</p><h4>— Jennifer L., Mississauga</h4></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Banner -->
+    <div class="container">
+        <div class="cta-banner">
+            <h2>Ready to Protect Your Home?</h2>
+            <p>Get a free, no-obligation security assessment for your home today.</p>
+            <a href="#" class="btn-primary"><i class="fas fa-calendar-check"></i> Schedule Free Assessment</a>
+        </div>
+    </div>
+</main>
+
+<!-- Footer -->
+<footer class="main-footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <a href="index.html"><img src="./assets/logo-2.png" alt="logo" style="height:45px;" onerror="this.src='https://placehold.co/180x50?text=HUAF'"></a>
+                <p style="margin-top:15px;">Canada's trusted home security provider — protecting families since 2010.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h3>Quick Links</h3>
+                <ul><li><a href="index.html">Home</a></li><li><a href="#">About Us</a></li><li><a href="#">Services</a></li><li><a href="#">Contact</a></li></ul>
+            </div>
+            <div class="footer-col">
+                <h3>Residential Solutions</h3>
+                <ul><li><a href="#"><i class="fas fa-camera"></i> Home CCTV</a></li><li><a href="#"><i class="fas fa-bell"></i> Home Alarms</a></li><li><a href="#"><i class="fas fa-door-closed"></i> Video Doorbells</a></li><li><a href="#"><i class="fas fa-mobile-alt"></i> Smart Automation</a></li></ul>
+            </div>
+            <div class="footer-col">
+                <h3>Contact Us</h3>
+                <ul><li><a href="tel:+16475328555"><i class="fas fa-phone-alt"></i> +1 647-532-8555</a></li><li><a href="#"><i class="fas fa-envelope"></i> homesecurity@huafsolutions.com</a></li><li><a href="#"><i class="fas fa-clock"></i> 24/7 Emergency Support</a></li></ul>
+            </div>
+        </div>
+        <div class="footer-bottom"><p>&copy; 2026 HUAF Solutions — Residential Home Security Experts. All Rights Reserved.</p></div>
+    </div>
+</footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+    // Mobile menu
+    const menuBtn = document.getElementById('menuBtn');
+    const navLinks = document.getElementById('navLinks');
+    const menuOverlay = document.getElementById('menuOverlay');
+    const body = document.body;
+
+    function toggleMobileMenu() {
+        navLinks.classList.toggle('active');
+        menuOverlay.classList.toggle('active');
+        body.classList.toggle('menu-open');
+    }
+    if(menuBtn) menuBtn.addEventListener('click', toggleMobileMenu);
+    if(menuOverlay) menuOverlay.addEventListener('click', toggleMobileMenu);
+
+    document.querySelectorAll('.has-dropdown > .dropdown-toggle').forEach(toggle => {
+        toggle.addEventListener('click', function(e) {
+            if(window.innerWidth <= 1024) {
+                e.preventDefault();
+                this.closest('.has-dropdown').classList.toggle('active');
+            }
+        });
+    });
+
+    // Map for Residential Coverage
+    const map = L.map('residentialMap').setView([56.1304, -106.3468], 4);
+    L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OSM</a> & CartoDB',
+        subdomains: 'abcd'
+    }).addTo(map);
+
+    const homeIcon = L.divIcon({ 
+        html: '<i class="fas fa-home" style="font-size:32px; color:#ec9b37; text-shadow:0 2px 5px rgba(0,0,0,0.3);"></i>', 
+        iconSize: [32, 40], 
+        popupAnchor: [0, -20] 
+    });
+
+    const cities = [
+        { coords: [43.6532, -79.3832], name: 'Toronto', desc: 'Home security services across GTA' },
+        { coords: [49.2827, -123.1207], name: 'Vancouver', desc: 'Residential security experts' },
+        { coords: [45.5017, -73.5673], name: 'Montreal', desc: 'Home alarm & camera installation' },
+        { coords: [51.0447, -114.0719], name: 'Calgary', desc: 'Family home protection' },
+        { coords: [53.5461, -113.4938], name: 'Edmonton', desc: 'Complete home security' },
+        { coords: [45.4215, -75.6972], name: 'Ottawa', desc: 'Residential security solutions' }
+    ];
+    cities.forEach(city => {
+        L.marker(city.coords, { icon: homeIcon }).addTo(map)
+            .bindPopup(`<b>🏠 ${city.name}</b><br>${city.desc}<br>📞 Call for free home assessment`);
+    });
+</script>
+</body>
+</html>
